@@ -3,7 +3,7 @@
   "max_pf_through_week": 11,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-11-26T22:53:44+00:00",
+  "fetched_at_utc": "2026-11-28T21:38:04+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -1571,11 +1571,34 @@
       "roster_id": 3,
       "owner_id": "owner-tj",
       "team": "Motor City Dan Campbell",
-      "total": 16,
+      "total": 17,
       "trades": 3,
-      "free_agents": 10,
+      "free_agents": 11,
       "waivers": 3,
       "history": [
+        {
+          "transaction_id": "1432390474622046214",
+          "type": "free_agent",
+          "timestamp_ms": 1795871010979,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "9482",
+              "label": "Michael Mayer",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "7002",
+              "label": "Juwan Johnson",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1427395049389314048",
           "type": "trade",
@@ -5635,5 +5658,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-11-27T22:35:50+00:00"
+  "checked_at_utc": "2026-11-28T21:38:04+00:00"
 }
