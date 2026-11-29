@@ -3,7 +3,7 @@
   "max_pf_through_week": 11,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-11-28T21:38:04+00:00",
+  "fetched_at_utc": "2026-11-29T21:38:16+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -31,11 +31,44 @@
       "roster_id": 1,
       "owner_id": "owner-nick",
       "team": "Fresh & Explosive",
-      "total": 15,
-      "trades": 7,
+      "total": 16,
+      "trades": 8,
       "free_agents": 6,
       "waivers": 2,
       "history": [
+        {
+          "transaction_id": "1432809869269815296",
+          "type": "trade",
+          "timestamp_ms": 1795975085281,
+          "partners": [
+            "The Vandercruyssen Empire"
+          ],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "13285",
+              "label": "Malachi Fields",
+              "position": "WR"
+            },
+            {
+              "kind": "pick",
+              "label": "2028 Round 2 (The Prodigal Sons)"
+            },
+            {
+              "kind": "pick",
+              "label": "2027 Round 2 (Return of the Mc\u2019s)"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "12506",
+              "label": "Harold Fannin Jr.",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1427730486590996480",
           "type": "free_agent",
@@ -1960,11 +1993,44 @@
       "roster_id": 4,
       "owner_id": "owner-brian",
       "team": "The Vandercruyssen Empire",
-      "total": 13,
-      "trades": 4,
+      "total": 14,
+      "trades": 5,
       "free_agents": 4,
       "waivers": 5,
       "history": [
+        {
+          "transaction_id": "1432809869269815296",
+          "type": "trade",
+          "timestamp_ms": 1795975085281,
+          "partners": [
+            "Fresh & Explosive"
+          ],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12506",
+              "label": "Harold Fannin Jr.",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "13285",
+              "label": "Malachi Fields",
+              "position": "WR"
+            },
+            {
+              "kind": "pick",
+              "label": "2028 Round 2 (The Prodigal Sons)"
+            },
+            {
+              "kind": "pick",
+              "label": "2027 Round 2 (Return of the Mc\u2019s)"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1431391363013816320",
           "type": "trade",
@@ -5658,5 +5724,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-11-28T21:38:04+00:00"
+  "checked_at_utc": "2026-11-29T21:38:16+00:00"
 }
