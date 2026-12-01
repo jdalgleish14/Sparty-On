@@ -1,69 +1,17 @@
-# Detailed clinching routes — planned extension
+# Playoff paths
 
-The current interface gives proven sufficient win totals and estimates the effect
-of chosen winners. It does not yet calculate all combinations that clinch a spot.
-Do not label a rooting suggestion or a run of successful simulations as a clinch.
+The weekly forecast command writes `site-data/playoff-predictor.js` and its optional companion `site-data/playoff-paths.js`. The site checks the season, completed week, standings and game hashes, schedule hashes and league rules before displaying routes. A missing or stale route file leaves the verified forecast and finish table available.
 
-## When to search
+The current-standings path appears immediately when an owner is selected. With three or fewer regular-season weeks remaining, the finish table opens automatically. Earlier weeks show the week when detailed routes become available. Hypothetical picks affect the scenario outlook below this section.
 
-Start detailed path generation with three or fewer regular-season weeks left
-(after Week 11), rather than enumerating seven weeks of outcomes. Trigger from the
-verified weekly snapshot and retain the same source/schedule/rules versions.
-A helper in tools/playoffs/late_paths.py formalizes this window. It is a development
-plan, not an enabled automatic exact-path generator.
+The finish table uses the forecast's conservative seed bounds at each final record score. Its W–L labels assume the team's remaining games have winners. The proof includes other teams' tied games and considers either order on tied PF. A shared-game clinch explanation appears when two rivals both need to win the same remaining matchup to catch the team.
 
-## Desired routes
+## Routes and PF
 
-1. A result alone: “Win this week and you are in.”
-2. A short result combination: “A Jack win, plus TJ and Kyle losses, clinches a spot.”
-3. A PF-dependent route: “With those results, stay ahead of Spencer on total PF.”
-4. If only one scoring week remains, show the relative score condition and, when
-   the user fixes their own score, an equivalent rival score threshold.
+The generator explores deterministic candidate schedules in the last three weeks, then drops individual results while the same qualification certificate holds. For each unlisted game both teams can earn anywhere from zero to two half-wins. The upper bounds can certify a spot even if every tied rival wins the PF tiebreaker.
 
-These are examples of wording, not verified routes for the current league.
+A PF example requires a fixed group tied at the cutoff in every completion consistent with the listed games. The number of rivals to beat is the size of the group minus the remaining spots. The generator constructs legal game scores on both sides of the PF cutoff before publishing such an example. PF gaps use integer cents and cover the remaining regular season. Equality at the cutoff is unresolved under the documented rules.
 
-## Calculation approach
+The page shows up to two sufficient routes. It favors short examples and includes a PF example when available. An omitted route may also qualify. Sampled schedules are used only to discover candidates. Every displayed route passes a separate bounds check that covers unlisted wins, losses and ties.
 
-- Enumerate the six next-week matchups, including ties (3^6 = 729 branches).
-  Search later weeks with bounded optimization rather than expanding all branches.
-- Use final win-equivalent points and cumulative PF, retaining game-by-game score
-  consistency. Scores are nonnegative integer cents. Chosen scores must agree with
-  the selected game winner. Do not freeze current PF or assume a future score cap.
-- Find combinations that guarantee qualification against EVERY legal remaining
-  result and score assignment. A solver timeout is “not checked,” never a proof.
-- Minimize each proven route: remove a result condition and try to find a losing
-  counterexample. Keep conditions only when needed; retain proof/witness metadata.
-- Enumerate routes in order of fewest required outcomes, prioritize the selected
-  team's next game, and publish only a handful of distinct verified routes.
-- Test the shortlist against exhaustive small leagues and frozen late-season cases,
-  including tied records, multiway PF ties, chosen scores, score corrections, and
-  schedule changes. Simulations and guarantees must stay separate.
-
-## Why “Spencer below 100” needs context
-
-If the selected owner trails Spencer by 20 PF and scores 120 in the last week,
-Spencer must score less than 100 for that owner to finish above him on PF. At 100,
-PF is tied, and the supplied league rules do not resolve that further. If the
-owner's own score is still unknown, the correct condition is “Spencer scores less
-than your score minus 20.” With two weeks left, this is a condition on TOTAL remaining
-scoring, not just this week's score. PF only determines a route if the relevant
-records also tie and the complete league qualification calculation confirms it.
-
-The tested pf_requirement helper preserves this distinction and explicitly sets
-proves_playoff_spot=false. It cannot manufacture a stand-alone clinching guarantee.
-
-## Versioned output contract
-
-Each route should include snapshot/rules versions, scope (current results or selected
-picks), target owner, required game results, necessary score inequalities, unresolved
-PF equality cases, proof status and evidence. UI displays a route only after complete
-verification. Unsupported cases remain plain-language explanations. Failed optional
-path generation must not remove the last usable league forecast; stale routes are
-hidden after standings, scores, schedule or rules change.
-
-## Presentation
-
-The Path to a playoff spot section gets a short list of result combinations only
-when verified routes exist. Put source/verification and edge-case explanations in
-More about this path. Relative PF conditions stay relative until a score is supplied.
-There is no fabricated “below 100” condition and no claim that all paths were found.
+Run the forecast against the saved schedule with `python tools/playoffs/predict.py`. The weekly workflow uses `--fetch` to refresh the schedule. Run `python -m unittest discover -s tools/playoffs` and `node --test tools/playoffs/*.cjs` to check the predictor.

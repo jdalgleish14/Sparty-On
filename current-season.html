@@ -21,11 +21,12 @@
   <script type="text/plain" data-sparty-src="assets/transaction-history.js?v=20261028"></script>
 <script type="text/plain" data-sparty-src="assets/season-sections.js?v=20261028"></script>
 <script type="text/plain" data-sparty-src="site-data/playoff-predictor.js"></script>
+<script type="text/plain" data-sparty-src="site-data/playoff-paths.js"></script>
 <script type="text/plain" data-sparty-src="assets/playoff-scenarios.js?v=3"></script>
 <script type="text/plain" data-sparty-src="assets/postseason.js?v=1"></script>
-<script type="text/plain" data-sparty-src="assets/playoff-predictor.js?v=7"></script>
-<script src="assets/data-refresh.js?v=20261109-playoff-cache" defer></script>
-<link rel="stylesheet" href="assets/season-sections.css?v=20261028"><link rel="stylesheet" href="assets/playoff-predictor.css?v=8"></head>
+<script type="text/plain" data-sparty-src="assets/playoff-predictor.js?v=9"></script>
+<script src="assets/data-refresh.js?v=playoff-paths" defer></script>
+<link rel="stylesheet" href="assets/season-sections.css?v=20261028"><link rel="stylesheet" href="assets/playoff-predictor.css?v=10"></head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to standings</a>
   <header class="masthead">
@@ -75,19 +76,27 @@
 <div class="playoff-team-heading"><h3 id="team-heading"></h3><button type="button" id="scenario-reset" hidden>Clear picks</button></div>
 <p id="team-summary"></p><p id="scenario-status" role="status" aria-live="polite" hidden></p>
 <div id="team-cards" class="playoff-cards"></div>
+<section class="playoff-block" aria-labelledby="path-heading">
+<h3 id="path-heading">Path to a playoff spot</h3>
+<p id="path-cutoff" class="analytics-note"></p><p id="clinch-path"></p><p id="path-reason"></p>
+<details id="path-finishes"><summary>Possible finishes</summary>
+<table class="path-table"><thead><tr><th scope="col">Last games</th><th scope="col">Seed range</th><th scope="col">Playoff outlook</th></tr></thead><tbody id="path-finish-body"></tbody></table></details>
+<p id="path-availability" class="analytics-note"></p>
+<details id="path-routes" hidden><summary>Ways to get in with help</summary><div id="path-route-list"></div></details>
+</section>
 <details id="scenario-editor" class="playoff-block"><summary>Try different results <span id="pick-count"></span></summary>
 <div class="playoff-buttons"><button type="button" id="scenario-winout">Win out</button><button type="button" id="scenario-loseout">Lose out</button></div>
 <div class="playoff-week-picker"><label for="scenario-week">Week</label><select id="scenario-week"></select></div>
 <div id="scenario-games"></div><button type="button" id="scenario-run" hidden>Try again</button>
 </details>
 <div id="team-outlook" hidden>
-<section class="playoff-block"><h3>Path to a playoff spot</h3><p id="clinch-path"></p><p id="scenario-proof" class="analytics-note" hidden></p><details class="playoff-small-help"><summary>More about this path</summary><p id="clinch-context"></p><p id="scenario-range"></p></details></section>
+<p id="scenario-proof" class="analytics-note" hidden></p><p id="scenario-range" class="analytics-note" hidden></p>
 <section class="playoff-block"><div class="section-heading"><h3>Who to root for</h3><label for="root-week" class="playoff-inline-picker">Week <select id="root-week"><option value="all">All weeks</option></select></label></div><div id="rooting-list"></div></section>
 <details class="playoff-block"><summary>Remaining schedule</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Selected team's remaining games"><table><caption class="sr-only">Playoff chance if the selected team wins or loses each game, under the current picks.</caption><thead><tr><th scope="col">Week</th><th scope="col">Opponent</th><th scope="col">Win chance</th><th scope="col" title="Playoff chance if you win this game">If win</th><th scope="col" title="Playoff chance if you lose this game">If lose</th></tr></thead><tbody id="team-schedule"></tbody></table></div></details>
 <details class="playoff-block"><summary>Seed chances</summary><div id="seed-bars"></div></details>
 <details class="playoff-block"><summary>How many wins might be enough?</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Playoff chances by final win total"><table><thead><tr><th scope="col">Final wins</th><th scope="col">Playoff chance</th><th scope="col">Samples</th><th scope="col">What it means</th></tr></thead><tbody id="finish-paths"></tbody></table></div><p class="analytics-note">Chances reflect your picks. Guaranteed and ruled-out totals refer to the current standings.</p></details>
 </div></div></div>
-<details class="stat-help"><summary>How it works</summary><p>Eight teams qualify after Week 14. Ties in the standings are broken by total PF. Playoffs are Weeks 15–17, with no byes or reseeding.</p><p>Predictions use this season’s scoring and the remaining schedule. They do not account for lineup changes or injuries. A high playoff chance is not a guaranteed spot.</p><p>Your picks update the selected team’s outlook. The league table always shows the current forecast without picks.</p><details><summary>Calculation details</summary><p>The league forecast uses 50,000 simulations; team scenarios use 20,000. Team scoring is pulled toward the league average using four weeks of league-average scores. Future scores use a shared scoring spread. Picked winners receive simulated scores consistent with that result.</p><p>Rooting suggestions compare your playoff chances under each winner. Close calls need at least 300 samples per outcome and an edge above the estimated 95% sampling margin. These comparisons are estimates, not guarantees. Sampling margins do not cover uncertainty in the scoring model.</p><p>Guaranteed win totals are checked against the remaining schedule, including tied games and changes in PF. With picks, a quicker check may leave the outcome undecided. Simulation results alone never establish a clinch or elimination. Future game ties are not simulated. Standings use wins plus half a win for ties; exact ties on both record and PF need commissioner resolution.</p></details></details>
+<details class="stat-help"><summary>How it works</summary><p>Eight teams qualify after the regular season. Ties in the standings are broken by total PF. The playoffs have no byes or reseeding.</p><p>Predictions use this season’s scoring and the remaining schedule. They do not account for lineup changes or injuries. A high playoff chance is not a guaranteed spot.</p><p>Your picks update the selected team’s outlook. The league table always shows the current forecast without picks.</p><details><summary>Calculation details</summary><p>The league forecast uses 50,000 simulations; team scenarios use 20,000. Team scoring is pulled toward the league average using four weeks of league-average scores. Future scores use a shared scoring spread. Picked winners receive simulated scores consistent with that result.</p><p>Rooting suggestions compare your playoff chances under each winner. Close calls need at least 300 samples per outcome and an edge above the estimated 95% sampling margin. These comparisons are estimates, not guarantees. Sampling margins do not cover uncertainty in the scoring model.</p><p>Guaranteed win totals are checked against the remaining schedule, including tied games and changes in PF. With picks, a quicker check may leave the outcome undecided. Simulation results alone never establish a clinch or elimination. Future game ties are not simulated. Standings use wins plus half a win for ties; exact ties on both record and PF need commissioner resolution.</p></details></details>
 </section></section><section id="view-results" class="season-view" role="tabpanel" aria-labelledby="tab-results" tabindex="0"><section class="panel results" aria-labelledby="results-title">
           <div class="section-heading"><div><h2 id="results-title"></h2></div><span class="chip">Final</span></div>
           <div class="scoreboard-picker"><label for="scoreboard-week">View completed week</label><select id="scoreboard-week" aria-label="View completed week's results"></select></div>

@@ -69,14 +69,14 @@
         url.searchParams.set('snapshot', version);
         // Forecast-only retries do not change the core manifest version.
         // Give this optional bundle its own cache key on each page load.
-        if (url.pathname.endsWith('/site-data/playoff-predictor.js')) {
+        if (/\/site-data\/playoff-(predictor|paths)\.js$/.test(url.pathname)) {
           url.searchParams.set('forecast', String(Date.now()));
         }
       }
       script.async = false;
       script.src = url.href;
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = url.pathname.endsWith('/site-data/playoff-paths.js') ? resolve : reject;
       original.replaceWith(script);
     })));
     restoreScroll();

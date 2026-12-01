@@ -1,6 +1,7 @@
 """Reproducible batch playoff forecasts; no AI, credentials, or live browser calls."""
 import argparse, collections, hashlib, json, math
 from pathlib import Path
+from late_paths import build_paths
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
@@ -19,13 +20,13 @@ def pairings(payload, roster_map):
     if any(len(g)!=2 for g in groups.values()): raise ValueError('Each matchup must have exactly two teams')
     return [sorted(g) for _,g in sorted(groups.items())]
 
-def prepare(root, schedule_dir):
+def prepare(root, schedule_dir, regular_weeks=14):
     manifest=read(root/'manifest.json')
     for name in ['games.json','current_standings.json','owner_careers.json']:
         if digest(root/name)!=manifest['files'][name]['sha256']: raise ValueError('Published checksum mismatch: '+name)
     mapping=read(root/'sleeper/owner_map.json'); year=mapping['season']
     cutoff=manifest['publication_cutoff']['current_season_through_week']
-    if not 2<=cutoff<=14: raise ValueError('Forecast requires 2–14 completed regular-season weeks')
+    if not 2<=cutoff<=regular_weeks: raise ValueError('Forecast cutoff outside the configured regular season')
     standings=read(root/'current_standings.json'); ids=sorted(mapping['rosters'].values())
     if len(ids)!=12 or len(set(ids))!=12 or {r['owner_id'] for r in standings}!=set(ids) or len(standings)!=12: raise ValueError('Current roster mismatch')
     games=[g for g in read(root/'games.json') if g['year']==year and g['stage']=='Regular Season' and g['week']<=cutoff]
@@ -39,7 +40,7 @@ def prepare(root, schedule_dir):
         if s['year']!=year or s['games_played']!=cutoff or abs(sum(vals)-s['points_for'])>.011 or any(sum(g['result']==k for g in rows)!=s[f] for k,f in [('W','wins'),('L','losses'),('T','ties')]): raise ValueError('Scores and standings disagree')
         scores[:,i]=vals
     future=[]; raw_hashes={}
-    for week in range(cutoff+1,15):
+    for week in range(cutoff+1,regular_weeks+1):
         p=schedule_dir/f'week-{week:02}.json'; pairs=pairings(read(p),mapping['rosters']);raw_hashes[p.name]=digest(p)
         future.append((week,[(ids.index(a),ids.index(b)) for a,b in pairs]))
     names={o['owner_id']:o['owner_name'] for o in read(root/'owner_careers.json')}
@@ -126,6 +127,7 @@ def main():
     # Forecasts apply only to an active regular season with enough scoring history.
     bundle=(args.data/'site-data.js').read_text().split('=',1)[1].strip().rstrip(';')
     site=json.loads(bundle); current=next(s for s in site['seasons'] if s['status']=='Current')
+    regular_weeks=current['regular_season_weeks']
     if current.get('postseason_through_round') or site['league']['current_season_through_week'] < 2:
         print('Forecast not needed: postseason or fewer than two completed weeks.'); return
     if args.fetch:
@@ -133,12 +135,23 @@ def main():
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'sleeper'))
         from sleeper_api import get_json
         mapping=read(args.data/'sleeper/owner_map.json');league=get_json('/league/'+mapping['league_id']);settings=league['settings']
-        if int(league['season'])!=mapping['season'] or int(settings.get('playoff_week_start',0))!=15 or int(settings.get('playoff_teams',0))!=8 or settings.get('divisions',0) or settings.get('playoff_seed_type',0) or settings.get('playoff_round_type',0) or settings.get('league_average_match',0) or settings.get('start_week',1)!=1: raise ValueError('Live league settings conflict with approved rules; review before publication')
+        if int(league['season'])!=mapping['season'] or int(settings.get('playoff_week_start',0))!=regular_weeks+1 or int(settings.get('playoff_teams',0))!=8 or settings.get('divisions',0) or settings.get('playoff_seed_type',0) or settings.get('playoff_round_type',0) or settings.get('league_average_match',0) or settings.get('start_week',1)!=1: raise ValueError('Live league settings conflict with approved rules; review before publication')
         cutoff=read(args.data/'manifest.json')['publication_cutoff']['current_season_through_week'];schedule.mkdir(parents=True,exist_ok=True)
         (schedule/'league.json').write_text(json.dumps(league,indent=2)+'\n')
-        for week in range(cutoff+1,15):
+        for week in range(cutoff+1,regular_weeks+1):
             payload=get_json(f"/league/{mapping['league_id']}/matchups/{week}");pairings(payload,mapping['rosters']);(schedule/f'week-{week:02}.json').write_text(json.dumps(payload,indent=2)+'\n')
-    result=forecast(prepare(args.data,schedule),args.trials)
+    result=forecast(prepare(args.data,schedule,regular_weeks),args.trials)
+    result['rules']=dict(RULES, regular_weeks=regular_weeks, playoff_weeks=list(range(regular_weeks+1,regular_weeks+4)))
     args.output.parent.mkdir(parents=True,exist_ok=True);tmp=args.output.with_suffix('.tmp');tmp.write_text('window.SPARTY_PLAYOFFS = '+json.dumps(result,separators=(',',':'),allow_nan=False)+';\n');tmp.replace(args.output)
+    path_output=args.output.with_name('playoff-paths.js')
+    # A failed optional explanation must not block a healthy weekly forecast.
+    try:
+        paths=build_paths(result)
+    except Exception as error:
+        print(f"::warning::Detailed playoff paths unavailable: {error}")
+        paths=None
+    tmp=path_output.with_suffix('.tmp')
+    tmp.write_text('window.SPARTY_PLAYOFF_PATHS = '+json.dumps(paths,separators=(',',':'),allow_nan=False)+';\n')
+    tmp.replace(path_output)
     print(f"PASS: {result['season']} Week {result['through_week']}, {result['trials']:,} simulations")
 if __name__=='__main__': main()

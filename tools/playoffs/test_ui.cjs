@@ -73,3 +73,50 @@ test('standings bracket remains available with stale or absent forecasts',()=>{
   assert.equal(get('projected-bracket').hidden,false);assert.equal(get('projected-bracket').children.length,3);assert.match(get('bracket-status').textContent,/If the season ended today/);assert.equal(calls(),0);
  }
 });
+
+test('only verified league statuses receive exact odds and row highlights',()=>{
+ const {get}=run(w=>{
+  const t=w.SPARTY_PLAYOFFS.teams;
+  for(const [i,status,odds] of [[0,'Clinched',100],[1,'Eliminated',0],[2,'Not proven',100],[3,'Not proven',0]]){
+   t[i].status=status;t[i].playoff_pct=odds;
+  }
+ });
+ const rows=get('playoff-body').children;
+ assert.deepEqual(rows.slice(0,4).map(r=>r.children[2].textContent),['100%','0%','>99.9%','<0.1%']);
+ assert.deepEqual(rows.slice(0,4).map(r=>r.attributes['data-status']),['Clinched','Eliminated',undefined,undefined]);
+});
+
+test('early paths display the unlock week and later paths reject stale schedule data',()=>{
+ function mount(late,stale){
+  return run(w=>{
+   const p=w.SPARTY_PLAYOFFS;
+   w.SpartyScenarios.simulate=()=>new Promise(()=>{});
+   if(late)p.remaining_schedule=p.remaining_schedule.slice(0,2);
+   const snapshot=Object.fromEntries(['season','through_week','source_hash','games_hash','schedule_hashes','rules'].map(k=>[k,p[k]]));
+   if(stale)snapshot.schedule_hashes={changed:true};
+   if(late)w.SPARTY_PLAYOFF_PATHS={snapshot,teams:{'owner-jack':{routes:[{
+    kind:'pf',games:[[8,'owner-jack','owner-dan']],needed:1,rivals:[{id:'owner-dan',gap_cents:-3634}]
+   }]}}};
+  }).get;
+ }
+ const early=mount(false,false);select(early,'owner-jack');
+ assert.match(early('path-availability').textContent,/after Week 11/);
+ assert.equal(early('path-finishes').open,false);
+ const late=mount(true,false);select(late,'owner-jack');
+ assert.equal(late('path-finishes').open,true);
+ assert.equal(late('path-routes').hidden,false);
+ assert.match(allText(late('path-route-list')),/outscore Dan by at least 36.35/i);
+ const stale=mount(true,true);select(stale,'owner-jack');
+ assert.equal(stale('path-routes').hidden,true);
+ assert.match(stale('path-availability').textContent,/awaiting/);
+ assert.equal(stale('playoff-content').hidden,false);
+});
+
+test('final cutoff tied on record and PF explains the commissioner decision',()=>{
+ const {get}=run(w=>{
+  const d=w.SPARTY_ON_DATA;
+  d.seasons.find(s=>s.status==='Current').regular_season_weeks=d.league.current_season_through_week;
+  d.current_standings.forEach(r=>{r.wins=5;r.ties=0;r.points_for=100;});
+ });
+ assert.match(get('playoff-status').textContent,/tied on final record and total PF/);
+});
