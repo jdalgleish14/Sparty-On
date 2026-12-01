@@ -1,0 +1,200 @@
+{
+  "league_id": "1386532723459362816",
+  "season": "2026",
+  "week": 12,
+  "fetched_at_utc": "2026-12-01T12:04:47+00:00",
+  "matchups": [
+    {
+      "roster_id": 1,
+      "matchup_id": 5,
+      "points": 116.44,
+      "custom_points": null,
+      "starters": [
+        "11565",
+        "8228",
+        "6790",
+        "11610",
+        "7525",
+        "8131",
+        "12514",
+        "12494"
+      ]
+    },
+    {
+      "roster_id": 2,
+      "matchup_id": 1,
+      "points": 72.6,
+      "custom_points": null,
+      "starters": [
+        "11560",
+        "12469",
+        "13286",
+        "13294",
+        "13281",
+        "13349",
+        "12540",
+        "11625"
+      ]
+    },
+    {
+      "roster_id": 3,
+      "matchup_id": 5,
+      "points": 116.44,
+      "custom_points": null,
+      "starters": [
+        "3163",
+        "13337",
+        "9224",
+        "8148",
+        "11620",
+        "9482",
+        "8112",
+        "12545"
+      ]
+    },
+    {
+      "roster_id": 4,
+      "matchup_id": 3,
+      "points": 161.76,
+      "custom_points": null,
+      "starters": [
+        "6804",
+        "9221",
+        "7594",
+        "7569",
+        "0",
+        "4217",
+        "11586",
+        "1166"
+      ]
+    },
+    {
+      "roster_id": 5,
+      "matchup_id": 6,
+      "points": 133.66,
+      "custom_points": null,
+      "starters": [
+        "3294",
+        "9509",
+        "7611",
+        "12526",
+        "11635",
+        "12517",
+        "10213",
+        "12522"
+      ]
+    },
+    {
+      "roster_id": 6,
+      "matchup_id": 4,
+      "points": 61.64,
+      "custom_points": null,
+      "starters": [
+        "4984",
+        "8155",
+        "7543",
+        "11783",
+        "11632",
+        "8210",
+        "4199",
+        "4017"
+      ]
+    },
+    {
+      "roster_id": 7,
+      "matchup_id": 6,
+      "points": 124.8,
+      "custom_points": null,
+      "starters": [
+        "6770",
+        "12495",
+        "12527",
+        "13279",
+        "9997",
+        "9484",
+        "12507",
+        "9228"
+      ]
+    },
+    {
+      "roster_id": 8,
+      "matchup_id": 1,
+      "points": 98.34,
+      "custom_points": null,
+      "starters": [
+        "9758",
+        "10219",
+        "12533",
+        "7564",
+        "12519",
+        "8130",
+        "12501",
+        "8137"
+      ]
+    },
+    {
+      "roster_id": 9,
+      "matchup_id": 2,
+      "points": 102.94,
+      "custom_points": null,
+      "starters": [
+        "4046",
+        "8138",
+        "11584",
+        "13276",
+        "6794",
+        "5844",
+        "13345",
+        "4972"
+      ]
+    },
+    {
+      "roster_id": 10,
+      "matchup_id": 3,
+      "points": 97.32,
+      "custom_points": null,
+      "starters": [
+        "7523",
+        "6813",
+        "4866",
+        "2216",
+        "2449",
+        "1466",
+        "4034",
+        "11566"
+      ]
+    },
+    {
+      "roster_id": 11,
+      "matchup_id": 4,
+      "points": 123.58,
+      "custom_points": null,
+      "starters": [
+        "1373",
+        "7588",
+        "8150",
+        "6786",
+        "7547",
+        "10236",
+        "8167",
+        "13269"
+      ]
+    },
+    {
+      "roster_id": 12,
+      "matchup_id": 2,
+      "points": 87.22,
+      "custom_points": null,
+      "starters": [
+        "421",
+        "3198",
+        "12512",
+        "9488",
+        "8144",
+        "3271",
+        "4147",
+        "9229"
+      ]
+    }
+  ]
+}
