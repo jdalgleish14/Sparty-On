@@ -1,9 +1,9 @@
 {
   "history_version": 1,
-  "max_pf_through_week": 11,
+  "max_pf_through_week": 12,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-11-29T21:38:16+00:00",
+  "fetched_at_utc": "2026-12-02T12:21:44+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -27,7 +27,7 @@
   ],
   "teams": [
     {
-      "max_pf": 1178.04,
+      "max_pf": 1316.66,
       "roster_id": 1,
       "owner_id": "owner-nick",
       "team": "Fresh & Explosive",
@@ -473,7 +473,7 @@
       ]
     },
     {
-      "max_pf": 954.88,
+      "max_pf": 1027.48,
       "roster_id": 2,
       "owner_id": "owner-ryan",
       "team": "Homegrown",
@@ -1600,7 +1600,7 @@
       ]
     },
     {
-      "max_pf": 1401.38,
+      "max_pf": 1520.22,
       "roster_id": 3,
       "owner_id": "owner-tj",
       "team": "Motor City Dan Campbell",
@@ -1989,7 +1989,7 @@
       ]
     },
     {
-      "max_pf": 1416.54,
+      "max_pf": 1584.5,
       "roster_id": 4,
       "owner_id": "owner-brian",
       "team": "The Vandercruyssen Empire",
@@ -2346,7 +2346,7 @@
       ]
     },
     {
-      "max_pf": 1298.04,
+      "max_pf": 1436.1,
       "roster_id": 5,
       "owner_id": "owner-spencer",
       "team": "3x & B2B",
@@ -2489,15 +2489,38 @@
       ]
     },
     {
-      "max_pf": 1165.16,
+      "max_pf": 1278.4,
       "roster_id": 6,
       "owner_id": "owner-kyle",
       "team": "Return of the Mc\u2019s",
-      "total": 29,
+      "total": 30,
       "trades": 4,
       "free_agents": 20,
-      "waivers": 5,
+      "waivers": 6,
       "history": [
+        {
+          "transaction_id": "1433718802528366592",
+          "type": "waiver",
+          "timestamp_ms": 1796199162562,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12524",
+              "label": "Shedeur Sanders",
+              "position": "QB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "4017",
+              "label": "Deshaun Watson",
+              "position": "QB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1431187169350815744",
           "type": "waiver",
@@ -3164,7 +3187,7 @@
       ]
     },
     {
-      "max_pf": 1284.92,
+      "max_pf": 1422.62,
       "roster_id": 7,
       "owner_id": "owner-wilson",
       "team": "Willie\u2019s Chubb",
@@ -3643,7 +3666,7 @@
       ]
     },
     {
-      "max_pf": 1251.64,
+      "max_pf": 1376.1,
       "roster_id": 8,
       "owner_id": "owner-tyler",
       "team": "Porritt Drink It Chase It",
@@ -3964,7 +3987,7 @@
       ]
     },
     {
-      "max_pf": 1328.44,
+      "max_pf": 1442.52,
       "roster_id": 9,
       "owner_id": "owner-dan",
       "team": "Room 40",
@@ -4127,7 +4150,7 @@
       ]
     },
     {
-      "max_pf": 1439.34,
+      "max_pf": 1566.68,
       "roster_id": 10,
       "owner_id": "owner-alex",
       "team": "The Prodigal Sons",
@@ -4351,7 +4374,7 @@
       ]
     },
     {
-      "max_pf": 1334.12,
+      "max_pf": 1462.78,
       "roster_id": 11,
       "owner_id": "owner-jack",
       "team": "Touchy Time",
@@ -4636,15 +4659,31 @@
       ]
     },
     {
-      "max_pf": 1301.5,
+      "max_pf": 1405.66,
       "roster_id": 12,
       "owner_id": "owner-andres",
       "team": "2 Much Salsa ",
-      "total": 48,
+      "total": 49,
       "trades": 8,
       "free_agents": 26,
-      "waivers": 14,
+      "waivers": 15,
       "history": [
+        {
+          "transaction_id": "1433619425566654527",
+          "type": "waiver",
+          "timestamp_ms": 1796199162562,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "13394",
+              "label": "Josh Cameron",
+              "position": "WR"
+            }
+          ],
+          "sent": [],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1431440772594401280",
           "type": "free_agent",
@@ -5724,5 +5763,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-01T04:34:16+00:00"
+  "checked_at_utc": "2026-12-02T12:21:44+00:00"
 }
