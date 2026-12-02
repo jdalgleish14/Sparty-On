@@ -4,7 +4,7 @@
   "status": "in_season",
   "total_rosters": 12,
   "last_scored_leg": 12,
-  "leg": 12,
+  "leg": 13,
   "previous_league_id": null,
   "playoff_teams": 8,
   "playoff_seed_type": 0,
@@ -17,7 +17,7 @@
     "season": "2026",
     "season_type": "regular",
     "week": 13,
-    "display_week": 12,
+    "display_week": 13,
     "leg": 13
   },
   "rosters": [
@@ -144,5 +144,5 @@
       "team_name": "2 Much Salsa "
     }
   ],
-  "fetched_at_utc": "2026-12-01T12:04:46+00:00"
+  "fetched_at_utc": "2026-12-02T08:38:17+00:00"
 }
