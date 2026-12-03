@@ -3,7 +3,7 @@
   "max_pf_through_week": 12,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-02T12:21:44+00:00",
+  "fetched_at_utc": "2026-12-03T16:24:39+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -31,11 +31,34 @@
       "roster_id": 1,
       "owner_id": "owner-nick",
       "team": "Fresh & Explosive",
-      "total": 16,
+      "total": 17,
       "trades": 8,
-      "free_agents": 6,
+      "free_agents": 7,
       "waivers": 2,
       "history": [
+        {
+          "transaction_id": "1433893605885370368",
+          "type": "free_agent",
+          "timestamp_ms": 1796229385400,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11562",
+              "label": "Spencer Rattler",
+              "position": "QB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "12494",
+              "label": "Kyle McCord",
+              "position": "QB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1432809869269815296",
           "type": "trade",
@@ -1604,11 +1627,57 @@
       "roster_id": 3,
       "owner_id": "owner-tj",
       "team": "Motor City Dan Campbell",
-      "total": 17,
+      "total": 19,
       "trades": 3,
-      "free_agents": 11,
+      "free_agents": 13,
       "waivers": 3,
       "history": [
+        {
+          "transaction_id": "1434210893624795136",
+          "type": "free_agent",
+          "timestamp_ms": 1796305032692,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11648",
+              "label": "Kedon Slovis",
+              "position": "QB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "7567",
+              "label": "Kenny Gainwell",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1433891911831162880",
+          "type": "free_agent",
+          "timestamp_ms": 1796228981506,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "13322",
+              "label": "Sam Roush",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "9482",
+              "label": "Michael Mayer",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1432390474622046214",
           "type": "free_agent",
@@ -4663,11 +4732,34 @@
       "roster_id": 12,
       "owner_id": "owner-andres",
       "team": "2 Much Salsa ",
-      "total": 49,
+      "total": 50,
       "trades": 8,
-      "free_agents": 26,
+      "free_agents": 27,
       "waivers": 15,
       "history": [
+        {
+          "transaction_id": "1433915637775749120",
+          "type": "free_agent",
+          "timestamp_ms": 1796234638211,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11603",
+              "label": "AJ Barner",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "3271",
+              "label": "Tyler Higbee",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1433619425566654527",
           "type": "waiver",
@@ -5763,5 +5855,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-02T12:21:44+00:00"
+  "checked_at_utc": "2026-12-03T16:24:39+00:00"
 }
