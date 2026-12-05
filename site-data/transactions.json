@@ -3,7 +3,7 @@
   "max_pf_through_week": 12,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-03T16:24:39+00:00",
+  "fetched_at_utc": "2026-12-05T21:49:16+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -500,11 +500,34 @@
       "roster_id": 2,
       "owner_id": "owner-ryan",
       "team": "Homegrown",
-      "total": 43,
+      "total": 44,
       "trades": 11,
-      "free_agents": 22,
+      "free_agents": 23,
       "waivers": 10,
       "history": [
+        {
+          "transaction_id": "1434986328902103040",
+          "type": "free_agent",
+          "timestamp_ms": 1796489910868,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "8134",
+              "label": "Khalil Shakir",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "12540",
+              "label": "Chimere Dike",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1431474368474537984",
           "type": "trade",
@@ -5855,5 +5878,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-04T21:54:51+00:00"
+  "checked_at_utc": "2026-12-05T21:49:16+00:00"
 }
