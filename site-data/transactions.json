@@ -3,7 +3,7 @@
   "max_pf_through_week": 12,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-05T21:49:16+00:00",
+  "fetched_at_utc": "2026-12-06T21:43:04+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -500,11 +500,34 @@
       "roster_id": 2,
       "owner_id": "owner-ryan",
       "team": "Homegrown",
-      "total": 44,
+      "total": 45,
       "trades": 11,
-      "free_agents": 23,
+      "free_agents": 24,
       "waivers": 10,
       "history": [
+        {
+          "transaction_id": "1435283603863928832",
+          "type": "free_agent",
+          "timestamp_ms": 1796560786742,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "13288",
+              "label": "Nicholas Singleton",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11625",
+              "label": "Adonai Mitchell",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1434986328902103040",
           "type": "free_agent",
@@ -4755,11 +4778,34 @@
       "roster_id": 12,
       "owner_id": "owner-andres",
       "team": "2 Much Salsa ",
-      "total": 50,
+      "total": 51,
       "trades": 8,
-      "free_agents": 27,
+      "free_agents": 28,
       "waivers": 15,
       "history": [
+        {
+          "transaction_id": "1435349974203256832",
+          "type": "free_agent",
+          "timestamp_ms": 1796576610665,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "6130",
+              "label": "Devin Singletary",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "5995",
+              "label": "Justice Hill",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1433915637775749120",
           "type": "free_agent",
@@ -5878,5 +5924,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-05T21:49:16+00:00"
+  "checked_at_utc": "2026-12-06T21:43:04+00:00"
 }
