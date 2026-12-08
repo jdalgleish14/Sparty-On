@@ -3,7 +3,7 @@
   "max_pf_through_week": 12,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-06T21:43:04+00:00",
+  "fetched_at_utc": "2026-12-08T03:26:02+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -2608,11 +2608,34 @@
       "roster_id": 6,
       "owner_id": "owner-kyle",
       "team": "Return of the Mc\u2019s",
-      "total": 30,
+      "total": 31,
       "trades": 4,
-      "free_agents": 20,
+      "free_agents": 21,
       "waivers": 6,
       "history": [
+        {
+          "transaction_id": "1435645411992797184",
+          "type": "free_agent",
+          "timestamp_ms": 1796647048523,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "9482",
+              "label": "Michael Mayer",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11783",
+              "label": "Ryan Flournoy",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1433718802528366592",
           "type": "waiver",
@@ -5924,5 +5947,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-06T21:43:04+00:00"
+  "checked_at_utc": "2026-12-08T03:26:02+00:00"
 }
