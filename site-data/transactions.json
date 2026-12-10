@@ -3,7 +3,7 @@
   "max_pf_through_week": 13,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-09T00:36:22+00:00",
+  "fetched_at_utc": "2026-12-10T04:58:14+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -31,11 +31,34 @@
       "roster_id": 1,
       "owner_id": "owner-nick",
       "team": "Fresh & Explosive",
-      "total": 17,
+      "total": 18,
       "trades": 8,
       "free_agents": 7,
-      "waivers": 2,
+      "waivers": 3,
       "history": [
+        {
+          "transaction_id": "1436015442501062656",
+          "type": "waiver",
+          "timestamp_ms": 1796803950804,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "8205",
+              "label": "Isiah Pacheco",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11610",
+              "label": "Malik Washington",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1433893605885370368",
           "type": "free_agent",
@@ -500,11 +523,34 @@
       "roster_id": 2,
       "owner_id": "owner-ryan",
       "team": "Homegrown",
-      "total": 45,
+      "total": 46,
       "trades": 11,
       "free_agents": 24,
-      "waivers": 10,
+      "waivers": 11,
       "history": [
+        {
+          "transaction_id": "1436131532656869376",
+          "type": "waiver",
+          "timestamp_ms": 1796803950804,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11579",
+              "label": "Audric Estime",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "13288",
+              "label": "Nicholas Singleton",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1435283603863928832",
           "type": "free_agent",
@@ -2608,11 +2654,34 @@
       "roster_id": 6,
       "owner_id": "owner-kyle",
       "team": "Return of the Mc\u2019s",
-      "total": 31,
+      "total": 32,
       "trades": 4,
       "free_agents": 21,
-      "waivers": 6,
+      "waivers": 7,
       "history": [
+        {
+          "transaction_id": "1436051204269424640",
+          "type": "waiver",
+          "timestamp_ms": 1796803950804,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "13670",
+              "label": "Harrison Wallace III",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "9482",
+              "label": "Michael Mayer",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1435645411992797184",
           "type": "free_agent",
@@ -3808,11 +3877,50 @@
       "roster_id": 8,
       "owner_id": "owner-tyler",
       "team": "Porritt Drink It Chase It",
-      "total": 12,
+      "total": 14,
       "trades": 2,
-      "free_agents": 4,
-      "waivers": 6,
+      "free_agents": 5,
+      "waivers": 7,
       "history": [
+        {
+          "transaction_id": "1436433413056786432",
+          "type": "free_agent",
+          "timestamp_ms": 1796834922616,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12718",
+              "label": "Konata Mumpfield",
+              "position": "WR"
+            }
+          ],
+          "sent": [],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1436007766920544256",
+          "type": "waiver",
+          "timestamp_ms": 1796803950804,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11292",
+              "label": "Tommy DeVito",
+              "position": "QB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11624",
+              "label": "Xavier Worthy",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1431474368474537984",
           "type": "trade",
@@ -4801,11 +4909,34 @@
       "roster_id": 12,
       "owner_id": "owner-andres",
       "team": "2 Little Salsa ",
-      "total": 51,
+      "total": 52,
       "trades": 8,
       "free_agents": 28,
-      "waivers": 15,
+      "waivers": 16,
       "history": [
+        {
+          "transaction_id": "1436010066003124224",
+          "type": "waiver",
+          "timestamp_ms": 1796803950804,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11834",
+              "label": "Devaughn Vele",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "6130",
+              "label": "Devin Singletary",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1435349974203256832",
           "type": "free_agent",
@@ -5947,5 +6078,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-09T00:36:22+00:00"
+  "checked_at_utc": "2026-12-10T04:58:14+00:00"
 }
