@@ -4,7 +4,7 @@
   "status": "in_season",
   "total_rosters": 12,
   "last_scored_leg": 13,
-  "leg": 13,
+  "leg": 14,
   "previous_league_id": null,
   "playoff_teams": 8,
   "playoff_seed_type": 0,
@@ -17,7 +17,7 @@
     "season": "2026",
     "season_type": "regular",
     "week": 14,
-    "display_week": 13,
+    "display_week": 14,
     "leg": 14
   },
   "rosters": [
@@ -144,5 +144,5 @@
       "team_name": "2 Little Salsa "
     }
   ],
-  "fetched_at_utc": "2026-12-08T22:16:50+00:00"
+  "fetched_at_utc": "2026-12-10T04:09:27+00:00"
 }
