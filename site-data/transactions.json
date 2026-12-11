@@ -3,7 +3,7 @@
   "max_pf_through_week": 13,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-10T04:58:14+00:00",
+  "fetched_at_utc": "2026-12-11T07:02:34+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -1719,11 +1719,57 @@
       "roster_id": 3,
       "owner_id": "owner-tj",
       "team": "Motor City Dan Campbell",
-      "total": 19,
+      "total": 21,
       "trades": 3,
-      "free_agents": 13,
+      "free_agents": 15,
       "waivers": 3,
       "history": [
+        {
+          "transaction_id": "1436910386770087936",
+          "type": "free_agent",
+          "timestamp_ms": 1796948642011,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "829",
+              "label": "Andy Dalton",
+              "position": "QB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "8136",
+              "label": "Rachaad White",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1436723966558371840",
+          "type": "free_agent",
+          "timestamp_ms": 1796904195969,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11729",
+              "label": "Sione Vaki",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "13322",
+              "label": "Sam Roush",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1434210893624795136",
           "type": "free_agent",
@@ -4909,11 +4955,34 @@
       "roster_id": 12,
       "owner_id": "owner-andres",
       "team": "2 Little Salsa ",
-      "total": 52,
+      "total": 53,
       "trades": 8,
-      "free_agents": 28,
+      "free_agents": 29,
       "waivers": 16,
       "history": [
+        {
+          "transaction_id": "1436618863411204096",
+          "type": "free_agent",
+          "timestamp_ms": 1796879137427,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "13297",
+              "label": "Reggie Virgil",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "4147",
+              "label": "Samaje Perine",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1436010066003124224",
           "type": "waiver",
@@ -6078,5 +6147,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-10T04:58:14+00:00"
+  "checked_at_utc": "2026-12-11T07:02:34+00:00"
 }
