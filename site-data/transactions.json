@@ -3,7 +3,7 @@
   "max_pf_through_week": 13,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-11T07:02:34+00:00",
+  "fetched_at_utc": "2026-12-12T06:59:57+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -4955,11 +4955,34 @@
       "roster_id": 12,
       "owner_id": "owner-andres",
       "team": "2 Little Salsa ",
-      "total": 53,
+      "total": 54,
       "trades": 8,
-      "free_agents": 29,
+      "free_agents": 30,
       "waivers": 16,
       "history": [
+        {
+          "transaction_id": "1437212363643191296",
+          "type": "free_agent",
+          "timestamp_ms": 1797020638909,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "5995",
+              "label": "Justice Hill",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "13394",
+              "label": "Josh Cameron",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1436618863411204096",
           "type": "free_agent",
@@ -6147,5 +6170,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-11T07:02:34+00:00"
+  "checked_at_utc": "2026-12-12T06:59:57+00:00"
 }
