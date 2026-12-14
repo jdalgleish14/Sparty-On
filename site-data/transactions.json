@@ -3,7 +3,7 @@
   "max_pf_through_week": 13,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-12T06:59:57+00:00",
+  "fetched_at_utc": "2026-12-14T04:54:56+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -2700,11 +2700,34 @@
       "roster_id": 6,
       "owner_id": "owner-kyle",
       "team": "Return of the Mc\u2019s",
-      "total": 32,
+      "total": 33,
       "trades": 4,
-      "free_agents": 21,
+      "free_agents": 22,
       "waivers": 7,
       "history": [
+        {
+          "transaction_id": "1437886331425406976",
+          "type": "free_agent",
+          "timestamp_ms": 1797181325349,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11783",
+              "label": "Ryan Flournoy",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "12483",
+              "label": "Jack Bech",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1436051204269424640",
           "type": "waiver",
@@ -3923,11 +3946,34 @@
       "roster_id": 8,
       "owner_id": "owner-tyler",
       "team": "Porritt Drink It Chase It",
-      "total": 14,
+      "total": 15,
       "trades": 2,
-      "free_agents": 5,
+      "free_agents": 6,
       "waivers": 7,
       "history": [
+        {
+          "transaction_id": "1437885242969948160",
+          "type": "free_agent",
+          "timestamp_ms": 1797181065842,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "5001",
+              "label": "Dalton Schultz",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "10219",
+              "label": "Chris Rodriguez Jr.",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1436433413056786432",
           "type": "free_agent",
@@ -6170,5 +6216,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-13T05:33:40+00:00"
+  "checked_at_utc": "2026-12-14T04:54:56+00:00"
 }
