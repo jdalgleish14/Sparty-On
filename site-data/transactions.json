@@ -1,9 +1,9 @@
 {
   "history_version": 1,
-  "max_pf_through_week": 13,
+  "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-14T04:54:56+00:00",
+  "fetched_at_utc": "2026-12-15T11:16:54+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -27,7 +27,7 @@
   ],
   "teams": [
     {
-      "max_pf": 1404.64,
+      "max_pf": 1506.76,
       "roster_id": 1,
       "owner_id": "owner-nick",
       "team": "Fresh & Explosive",
@@ -519,7 +519,7 @@
       ]
     },
     {
-      "max_pf": 1087.74,
+      "max_pf": 1153.12,
       "roster_id": 2,
       "owner_id": "owner-ryan",
       "team": "Homegrown",
@@ -1313,7 +1313,7 @@
           "type": "trade",
           "timestamp_ms": 1791423084925,
           "partners": [
-            "2 Little Salsa "
+            "2 Much Salsa "
           ],
           "received": [
             {
@@ -1692,12 +1692,12 @@
           "type": "trade",
           "timestamp_ms": 1785672727990,
           "partners": [
-            "2 Little Salsa "
+            "2 Much Salsa "
           ],
           "received": [
             {
               "kind": "pick",
-              "label": "2026 Round 2 (2 Little Salsa )"
+              "label": "2026 Round 2 (2 Much Salsa )"
             }
           ],
           "sent": [
@@ -1715,7 +1715,7 @@
       ]
     },
     {
-      "max_pf": 1639.3,
+      "max_pf": 1777.54,
       "roster_id": 3,
       "owner_id": "owner-tj",
       "team": "Motor City Dan Campbell",
@@ -2196,7 +2196,7 @@
       ]
     },
     {
-      "max_pf": 1722.44,
+      "max_pf": 1877.68,
       "roster_id": 4,
       "owner_id": "owner-brian",
       "team": "The Vandercruyssen Empire",
@@ -2243,7 +2243,7 @@
           "type": "trade",
           "timestamp_ms": 1795632917343,
           "partners": [
-            "2 Little Salsa "
+            "2 Much Salsa "
           ],
           "received": [
             {
@@ -2553,7 +2553,7 @@
       ]
     },
     {
-      "max_pf": 1541.92,
+      "max_pf": 1656.76,
       "roster_id": 5,
       "owner_id": "owner-spencer",
       "team": "3x & B2B",
@@ -2696,7 +2696,7 @@
       ]
     },
     {
-      "max_pf": 1395.3,
+      "max_pf": 1506.42,
       "roster_id": 6,
       "owner_id": "owner-kyle",
       "team": "Return of the Mc\u2019s",
@@ -3252,16 +3252,16 @@
           "type": "trade",
           "timestamp_ms": 1792612409773,
           "partners": [
-            "2 Little Salsa "
+            "2 Much Salsa "
           ],
           "received": [
             {
               "kind": "pick",
-              "label": "2027 Round 2 (2 Little Salsa )"
+              "label": "2027 Round 2 (2 Much Salsa )"
             },
             {
               "kind": "pick",
-              "label": "2028 Round 2 (2 Little Salsa )"
+              "label": "2028 Round 2 (2 Much Salsa )"
             }
           ],
           "sent": [
@@ -3463,15 +3463,38 @@
       ]
     },
     {
-      "max_pf": 1527.56,
+      "max_pf": 1655.92,
       "roster_id": 7,
       "owner_id": "owner-wilson",
       "team": "Willie\u2019s Chubb",
-      "total": 20,
+      "total": 21,
       "trades": 2,
-      "free_agents": 11,
+      "free_agents": 12,
       "waivers": 7,
       "history": [
+        {
+          "transaction_id": "1438247395736432640",
+          "type": "free_agent",
+          "timestamp_ms": 1797267409789,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "7600",
+              "label": "Pat Freiermuth",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "6803",
+              "label": "Brandon Aiyuk",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1431341494790279168",
           "type": "free_agent",
@@ -3723,7 +3746,7 @@
           "type": "trade",
           "timestamp_ms": 1790856060620,
           "partners": [
-            "2 Little Salsa "
+            "2 Much Salsa "
           ],
           "received": [
             {
@@ -3738,7 +3761,7 @@
             },
             {
               "kind": "pick",
-              "label": "2027 Round 3 (2 Little Salsa )"
+              "label": "2027 Round 3 (2 Much Salsa )"
             }
           ],
           "sent": [
@@ -3942,7 +3965,7 @@
       ]
     },
     {
-      "max_pf": 1501.72,
+      "max_pf": 1609.78,
       "roster_id": 8,
       "owner_id": "owner-tyler",
       "team": "Porritt Drink It Chase It",
@@ -4325,7 +4348,7 @@
       ]
     },
     {
-      "max_pf": 1576.76,
+      "max_pf": 1695.78,
       "roster_id": 9,
       "owner_id": "owner-dan",
       "team": "Room 40",
@@ -4488,7 +4511,7 @@
       ]
     },
     {
-      "max_pf": 1685.6,
+      "max_pf": 1838.8,
       "roster_id": 10,
       "owner_id": "owner-alex",
       "team": "The Prodigal Sons",
@@ -4631,16 +4654,16 @@
           "type": "trade",
           "timestamp_ms": 1786404765722,
           "partners": [
-            "2 Little Salsa "
+            "2 Much Salsa "
           ],
           "received": [
             {
               "kind": "pick",
-              "label": "2026 Round 14 (2 Little Salsa )"
+              "label": "2026 Round 14 (2 Much Salsa )"
             },
             {
               "kind": "pick",
-              "label": "2026 Round 5 (2 Little Salsa )"
+              "label": "2026 Round 5 (2 Much Salsa )"
             }
           ],
           "sent": [
@@ -4689,12 +4712,12 @@
           "type": "trade",
           "timestamp_ms": 1785701596020,
           "partners": [
-            "2 Little Salsa "
+            "2 Much Salsa "
           ],
           "received": [
             {
               "kind": "pick",
-              "label": "2026 Round 4 (2 Little Salsa )"
+              "label": "2026 Round 4 (2 Much Salsa )"
             },
             {
               "kind": "pick",
@@ -4712,7 +4735,7 @@
       ]
     },
     {
-      "max_pf": 1553.24,
+      "max_pf": 1677.38,
       "roster_id": 11,
       "owner_id": "owner-jack",
       "team": "Touchy Time",
@@ -4974,16 +4997,16 @@
           "type": "trade",
           "timestamp_ms": 1786313332347,
           "partners": [
-            "2 Little Salsa "
+            "2 Much Salsa "
           ],
           "received": [
             {
               "kind": "pick",
-              "label": "2026 Round 13 (2 Little Salsa )"
+              "label": "2026 Round 13 (2 Much Salsa )"
             },
             {
               "kind": "pick",
-              "label": "2026 Round 16 (2 Little Salsa )"
+              "label": "2026 Round 16 (2 Much Salsa )"
             }
           ],
           "sent": [
@@ -4997,10 +5020,10 @@
       ]
     },
     {
-      "max_pf": 1474.9,
+      "max_pf": 1614.62,
       "roster_id": 12,
       "owner_id": "owner-andres",
-      "team": "2 Little Salsa ",
+      "team": "2 Much Salsa ",
       "total": 54,
       "trades": 8,
       "free_agents": 30,
@@ -5506,11 +5529,11 @@
           "sent": [
             {
               "kind": "pick",
-              "label": "2027 Round 2 (2 Little Salsa )"
+              "label": "2027 Round 2 (2 Much Salsa )"
             },
             {
               "kind": "pick",
-              "label": "2028 Round 2 (2 Little Salsa )"
+              "label": "2028 Round 2 (2 Much Salsa )"
             }
           ],
           "waiver_bid": null
@@ -5751,7 +5774,7 @@
             },
             {
               "kind": "pick",
-              "label": "2027 Round 3 (2 Little Salsa )"
+              "label": "2027 Round 3 (2 Much Salsa )"
             }
           ],
           "waiver_bid": null
@@ -6129,11 +6152,11 @@
           "sent": [
             {
               "kind": "pick",
-              "label": "2026 Round 14 (2 Little Salsa )"
+              "label": "2026 Round 14 (2 Much Salsa )"
             },
             {
               "kind": "pick",
-              "label": "2026 Round 5 (2 Little Salsa )"
+              "label": "2026 Round 5 (2 Much Salsa )"
             }
           ],
           "waiver_bid": null
@@ -6154,11 +6177,11 @@
           "sent": [
             {
               "kind": "pick",
-              "label": "2026 Round 13 (2 Little Salsa )"
+              "label": "2026 Round 13 (2 Much Salsa )"
             },
             {
               "kind": "pick",
-              "label": "2026 Round 16 (2 Little Salsa )"
+              "label": "2026 Round 16 (2 Much Salsa )"
             }
           ],
           "waiver_bid": null
@@ -6179,7 +6202,7 @@
           "sent": [
             {
               "kind": "pick",
-              "label": "2026 Round 4 (2 Little Salsa )"
+              "label": "2026 Round 4 (2 Much Salsa )"
             },
             {
               "kind": "pick",
@@ -6208,7 +6231,7 @@
           "sent": [
             {
               "kind": "pick",
-              "label": "2026 Round 2 (2 Little Salsa )"
+              "label": "2026 Round 2 (2 Much Salsa )"
             }
           ],
           "waiver_bid": null
@@ -6216,5 +6239,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-14T04:54:56+00:00"
+  "checked_at_utc": "2026-12-15T11:16:54+00:00"
 }
