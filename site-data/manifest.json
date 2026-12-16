@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-08T22:16:50+00:00",
+  "generated_at_utc": "2026-12-16T02:58:50+00:00",
   "source_sha256": "3da91a0c74f9c6c99f808d857634398b25599c73a26b022ad1cd58a1b7ce5e73",
   "publication_cutoff": {
-    "current_season_through_week": 13
+    "current_season_through_week": 14
   },
   "files": {
     "championships.json": {
@@ -11,24 +11,24 @@
       "bytes": 2893
     },
     "current_standings.json": {
-      "sha256": "055bac61e486b69938ff8567cfdaf6b55bd550ef13baff62b4d38ec90159a885",
-      "bytes": 4750
+      "sha256": "8e208416b310df27c4fa8e75a76cf2d30b435080fa12f0c1da268f8ec35bf755",
+      "bytes": 4752
     },
     "games.json": {
-      "sha256": "63bde2424a1eac445487e99da4c436f656246c85dcb9953aec0592edfda1bc41",
-      "bytes": 1164455
+      "sha256": "dc9475e7ce3a28ac727736a1e0879eb20d0a39932956b403c31452c371f0f7b1",
+      "bytes": 1170301
     },
     "head_to_head.json": {
-      "sha256": "2fc3a3df1e47aef4bbf4b5fe48f180a60c768623aca7284ed93b96b828aae0fe",
-      "bytes": 33426
+      "sha256": "0d9d3f041cfdc578788f05e4dc25985edc41b011eff254b5f58290a9033dd094",
+      "bytes": 33424
     },
     "league.json": {
-      "sha256": "2f39f34dacc7035d79b5480c1e9a9768ce829234ba2b74bde5c3d5c4670f9b8a",
+      "sha256": "c4985edd8b28c260cfedf0534db4c15085c2e99b025bee7b69af48b198083928",
       "bytes": 200
     },
     "owner_careers.json": {
-      "sha256": "ad4471daebe8c3242575b98023756f72a9e6c29f9b85cb11f5964595187a604a",
-      "bytes": 5262
+      "sha256": "85e46f119c05918fb9fc92dde2d0d7111e77a51e1302749bd22d1a40327cfcf5",
+      "bytes": 5259
     },
     "owners.json": {
       "sha256": "1776b1cf26a900ebdce610fe65714b85ad3f382ebe55706ba5eb4dbc938000d6",
@@ -39,15 +39,15 @@
       "bytes": 52589
     },
     "season_summaries.json": {
-      "sha256": "a9e431dcf0ba26c8ace598bf4aa95a1ad40521cfbc899d60b8b94d1aa80a8157",
-      "bytes": 63337
+      "sha256": "173f223e01fa114770f72e7060d288f2f45579cdc47e95141d5ce4e8b0b01b31",
+      "bytes": 63339
     },
     "seasons.json": {
       "sha256": "6bf6b2c190ac648bdf8ba1db62d4eb2f77463962fbb9ad27eb8a267ae6cf709d",
       "bytes": 8377
     },
     "validation_report.json": {
-      "sha256": "51efea1ed570e0c2c978715dd02dd3ef0f07f2b2c9553c6651321114818b3f03",
+      "sha256": "ecd6118276d5d21794b669cc72765dad27c381e1e0d523eab8c7c9398a1da6c7",
       "bytes": 1389
     }
   }

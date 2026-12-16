@@ -3,7 +3,7 @@
   "season": "2026",
   "status": "in_season",
   "total_rosters": 12,
-  "last_scored_leg": 13,
+  "last_scored_leg": 14,
   "leg": 14,
   "previous_league_id": null,
   "playoff_teams": 8,
@@ -16,9 +16,9 @@
   "state": {
     "season": "2026",
     "season_type": "regular",
-    "week": 14,
+    "week": 15,
     "display_week": 14,
-    "leg": 14
+    "leg": 15
   },
   "rosters": [
     {
@@ -141,8 +141,8 @@
     {
       "user_id": "1387862164160647168",
       "display_name": "acardoso",
-      "team_name": "2 Little Salsa "
+      "team_name": "2 Much Salsa "
     }
   ],
-  "fetched_at_utc": "2026-12-10T04:09:27+00:00"
+  "fetched_at_utc": "2026-12-16T02:58:50+00:00"
 }

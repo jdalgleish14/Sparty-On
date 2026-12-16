@@ -148,12 +148,12 @@
     "owner_a_name": "Alex",
     "owner_b_id": "owner-spencer",
     "owner_b_name": "Spencer",
-    "games": 11,
-    "owner_a_wins": 5,
+    "games": 12,
+    "owner_a_wins": 6,
     "owner_b_wins": 6,
     "ties": 0,
-    "owner_a_pf": 1187.28,
-    "owner_b_pf": 1134.94
+    "owner_a_pf": 1294.64,
+    "owner_b_pf": 1241.38
   },
   {
     "owner_a_id": "owner-alex",
@@ -388,12 +388,12 @@
     "owner_a_name": "Andres",
     "owner_b_id": "owner-kyle",
     "owner_b_name": "Kyle",
-    "games": 13,
-    "owner_a_wins": 5,
+    "games": 14,
+    "owner_a_wins": 6,
     "owner_b_wins": 8,
     "ties": 0,
-    "owner_a_pf": 1371.1,
-    "owner_b_pf": 1487.22
+    "owner_a_pf": 1493.44,
+    "owner_b_pf": 1594.94
   },
   {
     "owner_a_id": "owner-andres",
@@ -592,12 +592,12 @@
     "owner_a_name": "Brian",
     "owner_b_id": "owner-ryan",
     "owner_b_name": "Ryan",
-    "games": 14,
-    "owner_a_wins": 5,
+    "games": 15,
+    "owner_a_wins": 6,
     "owner_b_wins": 9,
     "ties": 0,
-    "owner_a_pf": 1379.26,
-    "owner_b_pf": 1578.82
+    "owner_a_pf": 1506.08,
+    "owner_b_pf": 1644.2
   },
   {
     "owner_a_id": "owner-brian",
@@ -796,12 +796,12 @@
     "owner_a_name": "Dan",
     "owner_b_id": "owner-wilson",
     "owner_b_name": "Wilson",
-    "games": 14,
+    "games": 15,
     "owner_a_wins": 6,
-    "owner_b_wins": 8,
+    "owner_b_wins": 9,
     "ties": 0,
-    "owner_a_pf": 1576.48,
-    "owner_b_pf": 1667.06
+    "owner_a_pf": 1690.8,
+    "owner_b_pf": 1792.42
   },
   {
     "owner_a_id": "owner-jack",
@@ -904,12 +904,12 @@
     "owner_a_name": "Jack",
     "owner_b_id": "owner-tj",
     "owner_b_name": "TJ",
-    "games": 13,
+    "games": 14,
     "owner_a_wins": 5,
-    "owner_b_wins": 8,
+    "owner_b_wins": 9,
     "ties": 0,
-    "owner_a_pf": 1347.68,
-    "owner_b_pf": 1476.14
+    "owner_a_pf": 1449.0,
+    "owner_b_pf": 1600.78
   },
   {
     "owner_a_id": "owner-jack",
@@ -1288,12 +1288,12 @@
     "owner_a_name": "Nick",
     "owner_b_id": "owner-tyler",
     "owner_b_name": "Tyler",
-    "games": 14,
+    "games": 15,
     "owner_a_wins": 7,
-    "owner_b_wins": 7,
+    "owner_b_wins": 8,
     "ties": 0,
-    "owner_a_pf": 1529.58,
-    "owner_b_pf": 1450.9
+    "owner_a_pf": 1614.2,
+    "owner_b_pf": 1552.18
   },
   {
     "owner_a_id": "owner-nick",
