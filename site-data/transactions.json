@@ -3,7 +3,7 @@
   "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-15T11:16:54+00:00",
+  "fetched_at_utc": "2026-12-16T22:07:49+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -523,11 +523,57 @@
       "roster_id": 2,
       "owner_id": "owner-ryan",
       "team": "Homegrown",
-      "total": 46,
+      "total": 48,
       "trades": 11,
-      "free_agents": 24,
-      "waivers": 11,
+      "free_agents": 25,
+      "waivers": 12,
       "history": [
+        {
+          "transaction_id": "1438942158118739968",
+          "type": "free_agent",
+          "timestamp_ms": 1797433054049,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "8111",
+              "label": "Cade Otton",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "13424",
+              "label": "Seth McGowan",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1438776638987857920",
+          "type": "waiver",
+          "timestamp_ms": 1797408715924,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "9506",
+              "label": "Sean Tucker",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11579",
+              "label": "Audric Estime",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1436131532656869376",
           "type": "waiver",
@@ -1719,11 +1765,34 @@
       "roster_id": 3,
       "owner_id": "owner-tj",
       "team": "Motor City Dan Campbell",
-      "total": 21,
+      "total": 22,
       "trades": 3,
-      "free_agents": 15,
+      "free_agents": 16,
       "waivers": 3,
       "history": [
+        {
+          "transaction_id": "1438908340431228928",
+          "type": "free_agent",
+          "timestamp_ms": 1797424991285,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "9754",
+              "label": "Quentin Johnston",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11729",
+              "label": "Sione Vaki",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1436910386770087936",
           "type": "free_agent",
@@ -2700,11 +2769,57 @@
       "roster_id": 6,
       "owner_id": "owner-kyle",
       "team": "Return of the Mc\u2019s",
-      "total": 33,
+      "total": 35,
       "trades": 4,
-      "free_agents": 22,
-      "waivers": 7,
+      "free_agents": 23,
+      "waivers": 8,
       "history": [
+        {
+          "transaction_id": "1439012304413806592",
+          "type": "free_agent",
+          "timestamp_ms": 1797449778229,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "7694",
+              "label": "Tommy Tremble",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "8210",
+              "label": "Chig Okonkwo",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1438783705278599168",
+          "type": "waiver",
+          "timestamp_ms": 1797408715924,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12500",
+              "label": "Quinn Ewers",
+              "position": "QB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11783",
+              "label": "Ryan Flournoy",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1437886331425406976",
           "type": "free_agent",
@@ -5024,11 +5139,57 @@
       "roster_id": 12,
       "owner_id": "owner-andres",
       "team": "2 Much Salsa ",
-      "total": 54,
+      "total": 56,
       "trades": 8,
-      "free_agents": 30,
+      "free_agents": 32,
       "waivers": 16,
       "history": [
+        {
+          "transaction_id": "1439047146253877248",
+          "type": "free_agent",
+          "timestamp_ms": 1797458085171,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "13394",
+              "label": "Josh Cameron",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11834",
+              "label": "Devaughn Vele",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1439046949792673792",
+          "type": "free_agent",
+          "timestamp_ms": 1797458038332,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12472",
+              "label": "Raheim Sanders",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11603",
+              "label": "AJ Barner",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1437212363643191296",
           "type": "free_agent",
@@ -6239,5 +6400,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-16T06:55:57+00:00"
+  "checked_at_utc": "2026-12-16T22:07:49+00:00"
 }
