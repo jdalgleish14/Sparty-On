@@ -3,7 +3,7 @@
   "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-16T22:07:49+00:00",
+  "fetched_at_utc": "2026-12-19T18:11:46+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -2769,11 +2769,34 @@
       "roster_id": 6,
       "owner_id": "owner-kyle",
       "team": "Return of the Mc\u2019s",
-      "total": 35,
+      "total": 36,
       "trades": 4,
-      "free_agents": 23,
+      "free_agents": 24,
       "waivers": 8,
       "history": [
+        {
+          "transaction_id": "1439737099312975872",
+          "type": "free_agent",
+          "timestamp_ms": 1797622582800,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12494",
+              "label": "Kyle McCord",
+              "position": "QB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "12500",
+              "label": "Quinn Ewers",
+              "position": "QB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1439012304413806592",
           "type": "free_agent",
@@ -6400,5 +6423,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-18T18:43:28+00:00"
+  "checked_at_utc": "2026-12-19T18:11:46+00:00"
 }
