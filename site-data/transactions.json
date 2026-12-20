@@ -3,7 +3,7 @@
   "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-19T18:11:46+00:00",
+  "fetched_at_utc": "2026-12-20T18:13:10+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -2769,11 +2769,34 @@
       "roster_id": 6,
       "owner_id": "owner-kyle",
       "team": "Return of the Mc\u2019s",
-      "total": 36,
+      "total": 37,
       "trades": 4,
-      "free_agents": 24,
+      "free_agents": 25,
       "waivers": 8,
       "history": [
+        {
+          "transaction_id": "1440086686661898240",
+          "type": "free_agent",
+          "timestamp_ms": 1797705930918,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11625",
+              "label": "Adonai Mitchell",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "12494",
+              "label": "Kyle McCord",
+              "position": "QB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1439737099312975872",
           "type": "free_agent",
@@ -6423,5 +6446,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-19T18:11:46+00:00"
+  "checked_at_utc": "2026-12-20T18:13:10+00:00"
 }
