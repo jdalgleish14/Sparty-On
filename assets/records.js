@@ -14,8 +14,9 @@
     const pairs=new Map();
     for(const g of d.games){if(!pairs.has(g.game_id))pairs.set(g.game_id,[]);pairs.get(g.game_id).push(g);}
     if(pairs.size!==report.counts.all_games||[...pairs.values()].some(p=>p.length!==2||p[0].owner_id!==p[1].opponent_owner_id||p[0].points_for!==p[1].points_against))throw Error('Game pairs');
-    const regular=d.games.filter(g=>g.stage==='Regular Season'),completed=d.season_summaries.filter(s=>s.season_status==='Complete');
-    if(completed.length+d.season_summaries.filter(s=>s.season_status==='Current').length!==d.season_summaries.length)throw Error('Season status');
+    const regular=d.games.filter(g=>g.stage==='Regular Season'),completed=d.season_summaries.filter(s=>s.season_status==='Complete' ||
+      (s.year===current[0].year && current[0].phase==='Complete'));
+    if(d.season_summaries.some(s=>!['Current','Complete'].includes(s.season_status)))throw Error('Season status');
     const weekly=new Map();
     for(const g of regular){const key=`${g.year}-${g.week}`;if(!weekly.has(key))weekly.set(key,[]);weekly.get(key).push(g);}
     const weeks=[...weekly.values()].map(rows=>{
@@ -69,8 +70,10 @@
       weeklyHalf.set(g,Math.ceil(rows.filter(o=>o.points_for>0).length/2));
     }
     $('streak-category').innerHTML=Object.entries(streakTypes).map(([key,[title]])=>`<option value="${key}">${title}</option>`).join('');
-    set('records-freshness',`${current[0].year} · Through Week ${week}`);
-    set('records-footer',`${current[0].year} · Through Week ${week} · Read-only snapshot`);
+    const status=window.spartySeasonStatus(current[0],week);
+    set('records-freshness',status.label);
+    set('season-stage',status.detail);
+    set('records-footer',status.label+' · Read-only snapshot');
     $('record-counts').innerHTML=`<div><strong>${pairs.size.toLocaleString('en-US')}</strong><span>all matchups</span></div><div><strong>${completed.length}</strong><span>completed owner-seasons</span></div><div><strong>${weeks.length}</strong><span>regular-season weeks</span></div>`;
     function gameTable(key){
       if(!Object.prototype.hasOwnProperty.call(gameTypes,key))return;
@@ -85,14 +88,14 @@
     function seasonTable(key){
       if(!Object.prototype.hasOwnProperty.call(seasonTypes,key))return;
       const [title,unit,field,high,includeCurrent]=seasonTypes[key];
-      const scope=includeCurrent?'Completed + current seasons':'Completed seasons only';
+      const scope=includeCurrent && !status.complete?'Completed + current seasons':'Completed seasons only';
       set('season-heading',title);set('season-value-heading',unit);set('season-scope',scope.toUpperCase());
       set('season-description',field==='record'?'Regular-season win percentage among completed owner-seasons.':field==='average_margin'?'Average points scored minus average points allowed per regular-season game.':`${unit.includes('Avg')?'Points per regular-season game':'Regular-season points in a completed season'}${field.includes('against')?' scored by opponents':' scored by the team'}.`);
-      set('season-notes',`Top 25 owner-seasons. ${includeCurrent?'Current-season averages include only published weeks and can change substantially early in the season.':'Current seasons cannot qualify until complete; season lengths vary.'} PF = points for; PA = points against.`);
+      set('season-notes',status.complete ? 'Top 25 completed owner-seasons. Season lengths vary. PF = points for. PA = points against.' : `Top 25 owner-seasons. ${includeCurrent?'Current-season averages include only published weeks and can change substantially early in the season.':'Current seasons cannot qualify until complete; season lengths vary.'} PF = points for; PA = points against.`);
       const value=s=>field==='record'?(s.wins+0.5*s.ties)/s.games_played:field==='average_points_for'?s.points_for/s.games_played:field==='average_points_against'?s.points_against/s.games_played:field==='average_margin'?(s.points_for-s.points_against)/s.games_played:s[field];
       const pool=includeCurrent?d.season_summaries:completed;
       const ranked=pool.filter(s=>s.games_played>0).slice().sort((a,b)=>(high?-1:1)*(value(a)-value(b))||b.points_for-a.points_for||a.year-b.year||a.owner_id.localeCompare(b.owner_id)).slice(0,25);
-      $('season-records-body').innerHTML=ranked.map((s,i)=>`<tr><td class="rank-number">${i+1}</td><td class="numeric standing-record">${field==='record'?(value(s)*100).toFixed(1)+'%':num(value(s))}</td><td class="owner-cell"><strong>${esc(d.owners.find(o=>o.owner_id===s.owner_id)?.owner_name)}</strong><span class="team-name">${esc(s.team)}</span></td><td>${s.year}${s.season_status==='Current'?' <small class="record-current">Current</small>':''}</td><td class="numeric">${s.wins}–${s.losses}${s.ties?`–${s.ties}`:''}</td><td class="numeric">${s.games_played}</td></tr>`).join('');
+      $('season-records-body').innerHTML=ranked.map((s,i)=>`<tr><td class="rank-number">${i+1}</td><td class="numeric standing-record">${field==='record'?(value(s)*100).toFixed(1)+'%':num(value(s))}</td><td class="owner-cell"><strong>${esc(d.owners.find(o=>o.owner_id===s.owner_id)?.owner_name)}</strong><span class="team-name">${esc(s.team)}</span></td><td>${s.year}${s.season_status==='Current'&&!status.complete?' <small class="record-current">Current</small>':''}</td><td class="numeric">${s.wins}–${s.losses}${s.ties?`–${s.ties}`:''}</td><td class="numeric">${s.games_played}</td></tr>`).join('');
     }
     function streakTable(key){
       if(!Object.prototype.hasOwnProperty.call(streakTypes,key))return;
@@ -121,7 +124,7 @@
       const selected=weeks.filter(r=>r[field]!==null).sort((a,b)=>(high?b[field]-a[field]:a[field]-b[field])||(countMetric?b.year-a.year:a.year-b.year)||(countMetric?b.week-a.week:a.week-b.week)).slice(0,25);
       $('week-records-body').innerHTML=selected.map((r,i)=>{
         const detail=field==='total'?num(r.average):field==='average'?num(r.total):field.startsWith('count')?(r[field]/r.teams*100).toFixed(1)+'%':num(r.average);
-        return `<tr><td class="rank-number">${i+1}</td><td>${r.year}${r.year===current[0].year?' <small class="record-current">Current</small>':''}</td><td>Week ${r.week}</td><td class="numeric standing-record">${field.startsWith('count')?r[field]:num(r[field])}</td><td class="numeric">${r.teams}</td><td>${detail}</td></tr>`;
+        return `<tr><td class="rank-number">${i+1}</td><td>${r.year}${r.year===current[0].year&&!status.complete?' <small class="record-current">Current</small>':''}</td><td>Week ${r.week}</td><td class="numeric standing-record">${field.startsWith('count')?r[field]:num(r[field])}</td><td class="numeric">${r.teams}</td><td>${detail}</td></tr>`;
       }).join('');
     }
     $('game-category').addEventListener('change',event=>gameTable(event.target.value));

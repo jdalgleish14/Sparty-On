@@ -65,18 +65,22 @@
     await Promise.all(scripts.map(original => new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const url = new URL(original.dataset.spartySrc, location.href);
+      const optionalForecast = /\/site-data\/playoff-(predictor|paths)\.js$/.test(url.pathname);
+      const optionalPicks = url.pathname.endsWith('/site-data/rookie-picks.js');
       if (onlineSite) {
         url.searchParams.set('snapshot', version);
+        if (optionalPicks) url.searchParams.set('picks', String(Date.now()));
         // Forecast-only retries do not change the core manifest version.
         // Give this optional bundle its own cache key on each page load.
-        if (/\/site-data\/playoff-(predictor|paths)\.js$/.test(url.pathname)) {
+        if (optionalForecast) {
           url.searchParams.set('forecast', String(Date.now()));
         }
       }
       script.async = false;
       script.src = url.href;
       script.onload = resolve;
-      script.onerror = url.pathname.endsWith('/site-data/playoff-paths.js') ? resolve : reject;
+      // Optional snapshots refresh independently of verified scores.
+      script.onerror = (optionalForecast || optionalPicks) ? resolve : reject;
       original.replaceWith(script);
     })));
     restoreScroll();

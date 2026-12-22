@@ -22,9 +22,24 @@
     for (let w = 1; w <= week; w++) if (currentGames.filter(g => g.week === w).length !== season.team_count) throw new Error('Incomplete week');
     const seasonPairs = [...pairs.values()].filter(p => p[0].year === year && p[0].stage === 'Regular Season' && p[0].week <= week);
     const hasTies = standings.some(s => s.ties > 0);
-    const phase=season.phase || 'Regular Season';
-    const freshness = phase === 'Complete' ? `${year} · Season complete` : phase === 'Postseason' ? `${year} · Playoffs · Week ${14+(season.postseason_through_round||0)}` : `${year} · Through Week ${week}`;
-    const phaseLabel=document.querySelector('.freshness span'); if(phaseLabel) phaseLabel.textContent=phase === 'Regular Season' ? 'Current season · In progress' : phase === 'Complete' ? 'Current season · Complete' : 'Current season · Playoffs';
+    const regularFinal = week === season.regular_season_weeks;
+    const through = season.postseason_through_round || 0;
+    const complete = season.phase === 'Complete';
+    const roundNames = ['Quarterfinals', 'Semifinals', 'Championship'];
+    const freshness = complete ? `${year} · Season complete`
+      : through ? `${year} · Playoffs through Week ${week + through}`
+      : regularFinal ? `${year} · Regular season complete` : `${year} · Through Week ${week}`;
+    const phaseLabel = document.querySelector('.freshness span');
+    if (phaseLabel) phaseLabel.textContent = complete ? 'Offseason'
+      : regularFinal ? `${roundNames[through]} · Week ${week + through + 1}` : 'Current season · In progress';
+    if (regularFinal) {
+      text('page-title', complete ? 'Season recap' : 'Playoffs');
+      text('season-intro', complete ? `The ${year} results stay here until Week 1 of ${year + 1} is final.`
+        : 'Follow the championship bracket and review the final regular-season standings.');
+      text('standings-title', 'Final standings');
+      text('leaders-title', 'Regular-season leaders');
+      text('max-pf-status', 'Final regular-season Max PF is unavailable for this snapshot.');
+    }
     text('freshness',freshness); text('footer-freshness',`${freshness} · Read-only snapshot`);
     text('era-label',`${season.era.toUpperCase()} / ${year}`);
     text('standings-context',`${standings.length} teams · ${week} games per team`);
@@ -40,14 +55,18 @@
     }
     window.addEventListener('sparty-sleeper-totals', event => {
       const snapshot = event.detail;
-      const matches = snapshot.season === year && snapshot.max_pf_through_week === week;
+      const league = season.sleeper_league_id || d.league.sleeper_league_id;
+      const matches = snapshot.season === year && snapshot.max_pf_through_week === week &&
+        (!league || snapshot.league_id === league);
       const rows = new Map(snapshot.teams.map(row => [row.owner_id, row]));
       standings.forEach(row => {
         const value = rows.get(row.owner_id)?.max_pf;
         row.max_pf = matches && typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
       });
       const available = standings.filter(row => Number.isFinite(row.max_pf)).length;
-      text('max-pf-status', available ? `Max PF through Week ${week}.` : 'Max PF is awaiting a Sleeper sync matching the standings week.');
+      text('max-pf-status', available ? `Max PF through Week ${week}.`
+        : regularFinal ? 'Final regular-season Max PF is unavailable for this snapshot.'
+        : 'Max PF is awaiting a Sleeper sync matching the standings week.');
       renderStandings();
     });
     renderStandings();
@@ -55,15 +74,15 @@
     $('reset-sort').addEventListener('click', () => { sortKey = 'rank'; direction = 1; renderStandings(); text('sort-status','Standings order restored.'); document.querySelector('th[data-sort="rank"] button').focus(); });
     const side = (owner,team,score,winner) => `<div class="matchup-side ${winner ? 'winner' : ''}"><div><strong>${esc(owner)}${winner ? '<span class="win-label">W</span>' : ''}</strong><span class="team-name">${esc(team)}</span></div><span class="score">${num(score)}</span></div>`;
     const weekSelect = $('scoreboard-week');
-    const playoffRounds={15:'Quarterfinal',16:'Semifinal',17:'Championship'};
-    const latestResultWeek=season.postseason_through_round ? 14+season.postseason_through_round : week;
-    weekSelect.innerHTML = Array.from({length:week}, (_,i) => `<option value="${i+1}">Week ${i+1}</option>`).join('') + Array.from({length:season.postseason_through_round||0},(_,i)=>`<option value="${15+i}">${playoffRounds[15+i]} · Week ${15+i}</option>`).join('');
+    const playoffRounds = ['Quarterfinal', 'Semifinal', 'Championship'];
+    const latestResultWeek = week + through;
+    weekSelect.innerHTML = Array.from({length:week}, (_,i) => `<option value="${i+1}">Week ${i+1}</option>`).join('') + playoffRounds.slice(0,through).map((round,i)=>`<option value="${week+i+1}">${round} · Week ${week+i+1}</option>`).join('');
     weekSelect.value = String(latestResultWeek);
     function renderScoreboard(selectedWeek) {
-      const weekGames = (selectedWeek>14 ? [...pairs.values()].filter(p=>p[0].year===year && p[0].stage==='Postseason' && p[0].round===playoffRounds[selectedWeek]) : seasonPairs.filter(p => p[0].week === selectedWeek)).map(p => p.find(g => g.result === 'W') || p[0]);
+      const weekGames = (selectedWeek>week ? [...pairs.values()].filter(p=>p[0].year===year && p[0].stage==='Postseason' && p[0].round===playoffRounds[selectedWeek-week-1]) : seasonPairs.filter(p => p[0].week === selectedWeek)).map(p => p.find(g => g.result === 'W') || p[0]);
       const closest = Math.min(...weekGames.map(g => Math.abs(g.margin)));
-      text('results-title',selectedWeek>14?`${playoffRounds[selectedWeek]} results · Week ${selectedWeek}`:`Week ${selectedWeek} results`);
-      $('matchups').innerHTML = weekGames.map(g => `<article class="matchup" data-game="${esc(g.game_id)}" aria-label="${esc(g.owner_name)} versus ${esc(g.opponent_owner_name)}"><div class="matchup-meta"><span>${g.result === 'T' ? 'Final · Tie' : Math.abs(g.margin) === closest ? 'Closest game' : 'Final'}</span><span class="margin-label">Margin ${num(Math.abs(g.margin))}</span></div>${side(g.owner_name,g.team,g.points_for,g.result === 'W')}${side(g.opponent_owner_name,g.opponent_team,g.points_against,false)}</article>`).join('');
+      text('results-title',selectedWeek>week?`${playoffRounds[selectedWeek-week-1]} results · Week ${selectedWeek}`:`Week ${selectedWeek} results`);
+      $('matchups').innerHTML = weekGames.map(g => `<article class="matchup" data-game="${esc(g.game_id)}" aria-label="${esc(g.owner_name)} versus ${esc(g.opponent_owner_name)}"><div class="matchup-meta"><span>${g.result === 'T' ? 'Final · Tie' : weekGames.length > 1 && Math.abs(g.margin) === closest ? 'Closest game' : 'Final'}</span><span class="margin-label">Margin ${num(Math.abs(g.margin))}</span></div>${side(g.owner_name,g.team,g.points_for,g.result === 'W')}${side(g.opponent_owner_name,g.opponent_team,g.points_against,false)}</article>`).join('');
       const weeklyTotal = weekGames.reduce((s,g) => s+g.points_for+g.points_against,0);
       $('week-summary').innerHTML = `<strong>${num(weeklyTotal)}</strong> total points · <strong>${num(weeklyTotal / (weekGames.length * 2))}</strong> per team`;
     }

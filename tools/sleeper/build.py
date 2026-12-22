@@ -293,8 +293,8 @@ def check_mapping(cur, owner_map, context):
     status = context.get("status")
     if status in ("pre_draft", "drafting"):
         raise NothingToPublish(f"Sleeper league status is {status!r}; there is nothing to sync before the season starts")
-    if status not in ("in_season", "complete"):
-        reasons.append(f"Sleeper league status is {status!r}, expected in_season or complete")
+    if status not in ("in_season", "post_season", "complete"):
+        reasons.append(f"Sleeper league status is {status!r}, expected in_season, post_season or complete")
     rosters = owner_map["rosters"]
     if len(set(rosters.values())) != len(rosters):
         reasons.append("owner_map assigns one owner to more than one roster")

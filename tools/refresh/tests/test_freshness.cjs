@@ -39,6 +39,13 @@ test('current-season footnote distinguishes daily updates from weekly results',a
  assert.match(s.note.textContent,/Transactions \/ Max PF: daily at 9 AM Eastern/);
  assert.equal(s.insertions.length,1);
 });
+test('offseason footnote preserves the final publication time and identifies season checks',async()=>{
+ const data={validation_report:{status:'PASS'},league:{generated_at_utc:'2027-01-05T14:15:00Z',current_season_through_week:14},
+  seasons:[{year:2026,status:'Current',regular_season_weeks:14,phase:'Complete'}]};
+ const s=await setup('2027-06-10T12:00:00Z',{data,current:true});
+ assert.match(s.note.textContent,/2026 final results · Last published Jan 5, 9:15 AM EST · Next season check/);
+ assert.match(s.note.textContent,/Max PF covers the regular season/);
+});
 test('next weekly check follows Eastern time through the fall DST change',async()=>{
  const s=await setup('2026-10-31T14:00:00Z');
  assert.match(s.note.textContent,/Nov 3, 6:00 AM EST/);
@@ -70,4 +77,12 @@ test('every page loads the common footnote script',()=>{
   assert.match(html,/assets\/freshness\.js/);assert.match(html,/<footer>/);
   if(name==='ask')assert.match(html,/connect-src 'self' https:\/\/sparty\.jdalgleish14\.workers\.dev/);
  }
+});
+test('late bracket check is scheduled on Thursdays only in December and January', async()=>{
+ const december=await setup('2026-12-23T18:00:00Z');
+ const january=await setup('2027-01-06T18:00:00Z');
+ const february=await setup('2027-02-03T18:00:00Z');
+ assert.match(december.note.textContent,/Dec 24, 12:13 PM EST/);
+ assert.match(january.note.textContent,/Jan 7, 12:13 PM EST/);
+ assert.match(february.note.textContent,/Feb 9, 6:00 AM EST/);
 });

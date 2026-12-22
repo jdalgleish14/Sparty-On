@@ -35,8 +35,10 @@
     let first='';
     let second='';
     if(owners.length<2)throw Error('Need two owners');
-    set('rivalry-freshness',`${current[0].year} · Through Week ${cutoff}`);
-    set('rivalry-footer',`${current[0].year} · Through Week ${cutoff} · Read-only snapshot`);
+    const status=window.spartySeasonStatus(current[0],cutoff);
+    set('rivalry-freshness',status.label);
+    set('season-stage',status.detail);
+    set('rivalry-footer',status.label+' · Read-only snapshot');
     function options(){
       aSelect.innerHTML='<option value="">Select an owner</option>'+owners.filter(o=>o.owner_id!==second).map(o=>`<option value="${esc(o.owner_id)}">${esc(o.owner_name)}</option>`).join('');
       bSelect.innerHTML='<option value="">Select an owner</option>'+owners.filter(o=>o.owner_id!==first).map(o=>`<option value="${esc(o.owner_id)}">${esc(o.owner_name)}</option>`).join('');
@@ -44,7 +46,7 @@
     }
     function gameCard(g){
       const side=(name,team,value,winner)=>`<div class="archive-side${winner?' winner':''}"><span><strong>${esc(name)}</strong><small>${esc(team)}</small></span><b>${num(value)}</b></div>`;
-      return `<article class="archive-game" data-game="${esc(g.game_id)}"><p class="rivalry-game-meta">${g.year} · ${esc(stageName(g))}${g.year===current[0].year?' · In progress':''}</p>${side(names.get(first),g.team,g.points_for,g.result==='W')}${side(names.get(second),g.opponent_team,g.points_against,g.result==='L')}</article>`;
+      return `<article class="archive-game" data-game="${esc(g.game_id)}"><p class="rivalry-game-meta">${g.year} · ${esc(stageName(g))} · Final</p>${side(names.get(first),g.team,g.points_for,g.result==='W')}${side(names.get(second),g.opponent_team,g.points_against,g.result==='L')}</article>`;
     }
     function render(){
       options();if(!first||!second){$('rivalry-prompt').hidden=false;$('rivalry-has-games').hidden=true;$('rivalry-empty').hidden=true;document.querySelector('.rivalry-hero').hidden=true;return;} $('rivalry-prompt').hidden=true;document.querySelector('.rivalry-hero').hidden=false;set('rivalry-title',`${names.get(first)} vs ${names.get(second)}`);

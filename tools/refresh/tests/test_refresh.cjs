@@ -5,11 +5,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../../../assets/data-refresh.js'), 'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
-async function setup({protocol='https:', fail=false, storageBlocked=false}={}) {
+async function setup({protocol='https:', fail=false, storageBlocked=false, missing=[]}={}) {
  let now=100000, latest='v1', failure=fail;
  const events={}, timers=[], urls=[], requests=[], navigations=[], saved=new Map();
- const placeholders=['site-data/site-data.js','assets/app.js','site-data/sparty-records.js'].map(src=>({
-  dataset:{spartySrc:src}, replaceWith(script){urls.push(script.src);queueMicrotask(()=>script.onload());}
+ const placeholders=['site-data/site-data.js',...missing,'assets/app.js','site-data/sparty-records.js'].map(src=>({
+  dataset:{spartySrc:src}, replaceWith(script){urls.push(script.src);queueMicrotask(()=>missing.includes(src)?script.onerror():script.onload());}
  }));
  const ctx={URL, AbortController, Promise, console,
   Date:{now:()=>now}, scrollX:0,scrollY:450,scrollTo:()=>{},
@@ -49,6 +49,19 @@ test('hidden tabs and failed checks keep the existing page; online event retries
  s.ctx.document.hidden=false;s.fail(true);await s.events.online();
  assert.equal(s.navigations.length,0);
  s.advance();s.fail(false);s.version('v2');await s.events.online();
+ assert.equal(s.navigations.length,1);
+});
+test('skipping optional forecasts still allows the next results update',async()=>{
+ const s=await setup({missing:['site-data/playoff-predictor.js','site-data/playoff-paths.js']});
+ assert.equal(s.timers.length,1);
+ s.advance();s.version('playoffs');await s.timers[0].f();
+ assert.equal(s.navigations.length,1);
+});
+test('an unavailable draft pick snapshot does not interrupt score refreshes',async()=>{
+ const s=await setup({missing:['site-data/rookie-picks.js']});
+ assert.ok(new URL(s.urls[1]).searchParams.has('picks'));
+ assert.equal(s.timers.length,1);
+ s.advance();s.version('new-score');await s.timers[0].f();
  assert.equal(s.navigations.length,1);
 });
 test('fallback loads data when manifest fails; restricted storage still permits refresh',async()=>{

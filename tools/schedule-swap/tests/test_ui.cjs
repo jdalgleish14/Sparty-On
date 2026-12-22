@@ -41,7 +41,8 @@ test('page loads schedule tools inside the Analytics section',()=>{
  assert.equal(s.get('swap-matrix-body'),undefined);
  assert.equal(s.get('swap-difficulty-order'),undefined);
  assert.equal(s.get('schedule-difficulty-section').hidden,false);
- assert.equal((html.match(/data-sync="off"/g)||[]).length,3);
+ const analytics=html.slice(html.indexOf('id="view-analytics"'),html.indexOf('<footer>'));
+ assert.equal((analytics.match(/<table[^>]*class="swap-[^"]+"[^>]*data-sync="off"/g)||[]).length,3);
  assert.ok(html.indexOf('id="swap-announcement"')<html.indexOf('id="schedule-difficulty-section"'));
  assert.ok(html.indexOf('id="view-analytics"')<html.indexOf('id="schedule-swap-section"'));
  assert.match(html,/data-analytics-view="difficulty"/);

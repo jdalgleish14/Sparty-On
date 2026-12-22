@@ -31,9 +31,27 @@
     const closest = Math.min(...games.map(marginOf)), biggest = Math.max(...games.map(marginOf));
     const first = Math.min(...d.games.map(g => g.year));
     $('archive-years').textContent = `FANTASY FOOTBALL / EST. ${first}`;
-    $('home-freshness').textContent = season.phase === 'Complete' ? `${season.year} · Season complete` : latestRound ? `${season.year} · Playoffs · Week ${14+latestRound}` : `${season.year} · Through Week ${week} · Season in progress`;
+    const complete = season.phase === 'Complete';
+    const afterRegular = week === season.regular_season_weeks;
+    const nextRound = ['Quarterfinals','Semifinals','Championship'][latestRound || 0];
+    const phase = complete ? 'Season complete' : season.phase === 'Postseason' ? nextRound
+      : afterRegular ? 'Regular season complete' : `Through Week ${week} · Season in progress`;
+    $('home-freshness').textContent = `${season.year} · ${phase}`;
+    if (afterRegular) {
+      const link = $('home-season-link');
+      const pending = season.pending_playoff_round;
+      link.textContent = complete ? `${games[0].owner_name} wins the ${season.year} championship · View final bracket`
+        : pending ? `${season.year} ${nextRound} · View bracket and scores awaiting confirmation`
+        : season.playoff_bracket ? `${season.year} ${nextRound} · View playoff bracket`
+        : `${season.year} regular season complete · View projected bracket`;
+      link.hidden = false;
+      $('season-description').textContent = complete
+        ? `Revisit the ${season.year} championship, final standings and playoff results.`
+        : 'Follow the playoff bracket and revisit the final regular-season standings.';
+    }
     $('ticker-title').textContent = latestRound ? `${season.year} · ${ {1:'Quarterfinals',2:'Semifinals',3:'Championship'}[latestRound]}` : `${season.year} · Week ${week}`;
-    $('ticker-status').textContent = 'All games final';
+    $('ticker-status').textContent = complete ? 'Championship final' : 'All games final';
+    $('ticker-navigation').hidden = games.length === 1;
     $('ticker-content').hidden = false;
     const stage = $('ticker-stage'), pause = $('ticker-pause'), leaders = $('ticker-leaders');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,8 +60,9 @@
     const failedAvatars = new Set();
     const holdMs = 10000, fadeMs = 300;
     function clearTimers() { clearTimeout(dwellTimer); clearTimeout(fadeTimer); dwellTimer = null; fadeTimer = null; }
-    function description(g) { return `${g.owner_name}, ${g.team}, record ${teamRecord(g.owner_id)}, ${num(g.points_for)} points. ${g.opponent_owner_name}, ${g.opponent_team}, record ${teamRecord(g.opponent_owner_id)}, ${num(g.points_against)} points. ${labels(g).join('. ')}. Margin ${num(marginOf(g))}.`; }
+    function description(g) { return `${g.owner_name}, ${g.team}, ${teamRecord(g.owner_id)}, ${num(g.points_for)} points. ${g.opponent_owner_name}, ${g.opponent_team}, ${teamRecord(g.opponent_owner_id)}, ${num(g.points_against)} points. ${labels(g).join('. ')}. Margin ${num(marginOf(g))}.`; }
     function labels(g) {
+      if (complete) return ['Championship final'];
       const labels = [];
       if (marginOf(g) === closest) labels.push('Closest game');
       if (marginOf(g) === biggest) labels.push('Biggest blowout');
@@ -51,6 +70,7 @@
       return labels.length ? labels : ['Final'];
     }
     function teamRecord(ownerId) {
+      if (latestRound) return `Seed ${d.current_standings.find(row => row.owner_id === ownerId).rank}`;
       const rows=currentGames.filter(g => g.owner_id===ownerId);
       const wins=rows.filter(g => g.points_for>g.points_against).length;
       const losses=rows.filter(g => g.points_for<g.points_against).length;

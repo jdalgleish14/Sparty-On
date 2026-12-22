@@ -17,7 +17,6 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build as bd
 import datafiles as df
-import derive as dv
 import sleeper_api as api
 import verify as vf
 
@@ -80,6 +79,13 @@ def normalize_playoffs(site, mapping, ctx, raw_bracket, raw_weeks):
     tree = championship_tree(raw_bracket)
     by_id, output = {}, []
     through = min(3, max(0, ctx['last_scored_leg'] - 14))
+    # The scored-week marker can update before the bracket does. Only the newest
+    # scored round may be pending. Do not advance anyone until the whole round agrees.
+    def unconfirmed(match):
+        return 'w' in match and 'l' in match and match['w'] is None and match['l'] is None
+
+    awaiting = any(m['r'] == through and unconfirmed(m) for m in tree)
+    pending = dict(week=14+through, games=[]) if awaiting else None
     names = bd.owner_names(site)
     teams = {r['owner_id']: r['team'] for r in site['current_standings']}
     seeds = {r['owner_id']: r['rank'] for r in site['current_standings']}
@@ -111,12 +117,21 @@ def normalize_playoffs(site, mapping, ctx, raw_bracket, raw_weeks):
             selected = [r for r in payload['matchups'] if r['roster_id'] in roster_ids]
             pairs = bd.parse_week(14+rnd, dict(payload, matchups=selected), roster_ids, mapping['league_id'], cur['year'])
             require(len(pairs) == 1, 'Playoff teams are not paired together in weekly matchups.')
+            mid_week = selected[0]['matchup_id']
+            require(sum(r.get('matchup_id') == mid_week for r in payload['matchups']) == 2,
+                    'A playoff matchup ID is assigned to more than two teams.')
             a,b,sa,sb = pairs[0]
             scores = {mapping['rosters'][a]: sa, mapping['rosters'][b]: sb}
             require(sa != sb, 'Tied playoff game requires a commissioner decision; nothing will be published.')
             winner, loser = sorted(owners, key=lambda oid: -scores[oid])
-            require(mapping['rosters'].get(m.get('w')) == winner and mapping['rosters'].get(m.get('l')) == loser,
-                    'Sleeper bracket winner/loser is not final or disagrees with the score.')
+            if not (pending and rnd == through and unconfirmed(m)):
+                require(mapping['rosters'].get(m.get('w')) == winner and mapping['rosters'].get(m.get('l')) == loser,
+                        'Sleeper bracket winner/loser is incomplete or disagrees with the score.')
+            if pending and rnd == through:
+                pending['games'].append(dict(match_id=mid, team1_score=scores[owners[0]], team2_score=scores[owners[1]]))
+                by_id[mid] = item
+                output.append(item)
+                continue
             item.update(team1_score=scores[owners[0]], team2_score=scores[owners[1]],
                         winner_owner_id=winner, loser_owner_id=loser)
             gid = f"{cur['year']}-postseason-bracket-{mid}"
@@ -129,7 +144,7 @@ def normalize_playoffs(site, mapping, ctx, raw_bracket, raw_weeks):
     first = [oid for m in output if m['week'] == 15 for oid in (m['team1_owner_id'],m['team2_owner_id'])]
     require(len(set(first)) == 8 and set(first) == {oid for oid, seed in seeds.items() if seed <= 8},
             'Official bracket differs from the top eight regular-season qualifiers. Review custom seeding.')
-    return output, rows, through
+    return output, rows, through - 1 if pending else through, pending
 
 
 def validate_published_postseason(site):
@@ -170,6 +185,19 @@ def validate_published_postseason(site):
                 require(g['owner_id'] in scores and g['opponent_owner_id'] in scores and g['owner_id'] != g['opponent_owner_id'] and g['points_for'] == scores[g['owner_id']] and g['points_against'] == scores[g['opponent_owner_id']] and g['round'] == ROUNDS[r] and g['week'] is None,
                         'Published playoff rows disagree with the bracket.')
     require(len(used_refs) == len(set(used_refs)) == 6, 'Repeated playoff progression link.')
+    if 'pending_playoff_round' in cur:
+        pending = cur['pending_playoff_round']
+        require(isinstance(pending, dict) and rnd < 3 and pending.get('week') == 15+rnd,
+                'Pending scores must be for the next playoff round.')
+        games = pending.get('games')
+        expected = {m['match_id'] for m in bracket if m['week'] == pending['week']}
+        require(isinstance(games, list) and len(games) == len(expected)
+                and all(isinstance(g, dict) and set(g) == {'match_id','team1_score','team2_score'} for g in games)
+                and {g['match_id'] for g in games} == expected, 'Invalid pending playoff matchups.')
+        for g in games:
+            scores = g['team1_score'], g['team2_score']
+            require(all(type(s) in (int,float) and math.isfinite(s) and s > 0 and round(s,2) == s for s in scores)
+                    and scores[0] != scores[1], 'Invalid pending playoff scores.')
     require({g['game_id'] for g in current_rows} == expected_ids and len(current_rows) == 2*len(expected_ids), 'Extra/unpublished playoff games.')
     champs = [c for c in site['championships'] if c['year'] == cur['year']]
     require((len(champs) == 1) == (rnd == 3) and len(champs) <= 1, 'Championship record and final round disagree.')
@@ -183,12 +211,15 @@ def validate_published_postseason(site):
 
 def derive_postseason(base, mapping, ctx, bracket, weeks):
     ds = base.copy(); cur = bd.current_season(ds.site)
-    normalized, rows, rnd = normalize_playoffs(ds.site, mapping, ctx, bracket, weeks)
+    normalized, rows, rnd, pending = normalize_playoffs(ds.site, mapping, ctx, bracket, weeks)
     old_rows = [g for g in base['games'] if g['year'] == cur['year'] and g['stage'] == 'Postseason']
     by_key = {(g['game_id'],g['owner_id']):g for g in rows}
     require(all(by_key.get((g['game_id'],g['owner_id'])) == g for g in old_rows),
             'Previously published playoff results changed. Review the score correction before publishing.')
     cur.update(phase='Complete' if rnd == 3 else 'Postseason', postseason_through_round=rnd, playoff_bracket=normalized)
+    cur.pop('pending_playoff_round', None)
+    if pending:
+        cur['pending_playoff_round'] = pending
     if rnd == 3:
         final = next(m for m in normalized if m['week'] == 17)
         scores = {final['team1_owner_id']: final['team1_score'], final['team2_owner_id']: final['team2_score']}
@@ -227,7 +258,10 @@ def rollover(base, mapping, ctx, weeks, owner_changes=None):
     validate_published_postseason(ds.site)
     require(str(ctx.get('previous_league_id')) == mapping['league_id'] and str(ctx['season']) == str(year), 'New league is not the direct next-season successor.')
     check_rules(old, ctx)
-    require(ctx['status'] in ('in_season','complete') and type(ctx.get('last_scored_leg')) is int and ctx['last_scored_leg'] >= 1,
+    require(ctx['status'] not in ('post_season', 'complete')
+            and not (type(ctx.get('last_scored_leg')) is int and ctx['last_scored_leg'] > 14),
+            'New season already reached playoffs; review the missed rollover before publishing.')
+    require(ctx['status'] == 'in_season' and type(ctx.get('last_scored_leg')) is int and ctx['last_scored_leg'] >= 1,
             'Keep the finished season visible until the next season has a completed Week 1.')
     pinned = {uid: mapping['rosters'][int(rid)] for rid,uid in mapping['sleeper_user_ids'].items()}
     require(len(pinned) == len(mapping['rosters']), 'Duplicate pinned Sleeper owners.')
@@ -238,6 +272,8 @@ def rollover(base, mapping, ctx, weeks, owner_changes=None):
                 'Owner changes must specify the exact new season and league ID.')
         require(isinstance(changes, dict), 'Owner changes must be a Sleeper-user-ID mapping.')
     names = bd.owner_names(ds.site)
+    require(set(changes) <= {r.get('owner_id') for r in ctx['rosters']},
+            'Owner changes contain a Sleeper account missing from the incoming rosters.')
     for uid, info in changes.items():
         require(uid not in pinned and isinstance(info, dict), 'Owner changes may only assign new Sleeper accounts.')
         oid, name = info.get('owner_id',''), info.get('owner_name','')
@@ -245,6 +281,8 @@ def rollover(base, mapping, ctx, weeks, owner_changes=None):
                 'Each new account requires owner_id (owner-name) and owner_name.')
         require(oid not in names or names[oid] == name, 'Existing historical owner names must not be overwritten.')
         if oid not in names:
+            require(name == name.strip() and name.casefold() not in {n.casefold() for n in names.values()},
+                    'New owner names must be distinct from historical names. Use the existing ID for a returning owner.')
             ds.site['owners'].append(dict(owner_id=oid,owner_name=name)); names[oid] = name
         pinned[uid] = oid
     live = ctx['rosters']; ids = [r.get('roster_id') for r in live]; users = [r.get('owner_id') for r in live]
@@ -265,7 +303,7 @@ def rollover(base, mapping, ctx, weeks, owner_changes=None):
             if r['year'] == old['year']: r['season_status'] = 'Complete'
     cur = copy.deepcopy(old)
     cur.update(year=year,season_id=f'season-{year}',source_sheet=str(year),status='Current',phase='Regular Season')
-    for k in ('postseason_through_round','playoff_bracket'): cur.pop(k,None)
+    for k in ('postseason_through_round','playoff_bracket','pending_playoff_round'): cur.pop(k,None)
     live_owners = set(newmap['rosters'].values())
     cur['roster_owner_ids'] = [o for o in old['roster_owner_ids'] if o in live_owners]
     cur['roster_owner_ids'] += [o for _,o in sorted(newmap['rosters'].items()) if o not in cur['roster_owner_ids']]
@@ -302,7 +340,11 @@ def run(data, fetcher=None, now=None, owner_changes=None):
     ctx = api.fetch_context(mapping['league_id'],fetcher,now)
     cur = bd.current_season(ds.site); bd.check_mapping(cur,mapping,ctx); check_rules(cur,ctx)
     last = ctx.get('last_scored_leg'); require(type(last) is int and last >= 1, 'No completed regular-season week yet.')
-    require(last >= ds.site['league']['current_season_through_week'], 'Sleeper completed-week marker moved backwards.')
+    published = ds.site['league']['current_season_through_week'] + cur.get('postseason_through_round', 0)
+    if cur.get('pending_playoff_round'):
+        published = cur['pending_playoff_round']['week']
+    require(last >= published, 'Sleeper completed-week marker moved backwards.')
+    require(ctx['status'] != 'post_season' or last >= 14, 'Sleeper entered the playoffs before Week 14 was scored.')
     raw = {'context.json':ctx}
     weeks = {w:api.fetch_week(mapping['league_id'],w,ctx['season'],fetcher,now) for w in range(1,min(last,14)+1)}
     raw.update({f'week-{w:02}.json':p for w,p in weeks.items()})
@@ -312,12 +354,15 @@ def run(data, fetcher=None, now=None, owner_changes=None):
     mapping = pin_users(mapping,ctx)
     ds = ds.copy(); ds.site['league']['sleeper_league_id'] = mapping['league_id']
     bd.current_season(ds.site)['sleeper_league_id'] = mapping['league_id']
-    if last >= 15:
+    if last >= 15 or (last == 14 and ctx['status'] == 'post_season'):
         bracket = fetcher(f"/league/{mapping['league_id']}/winners_bracket")
-        for w in range(15,min(last,17)+1): weeks[w] = api.fetch_week(mapping['league_id'],w,ctx['season'],fetcher,now)
-        raw['winners-bracket.json'] = {'bracket':bracket}
-        raw.update({f'week-{w:02}.json':p for w,p in weeks.items() if w>=15})
-        ds = derive_postseason(ds,mapping,ctx,bracket,weeks)
+        # Sleeper sometimes enters post_season before creating its bracket.
+        if last >= 15 or bracket != [] or 'playoff_bracket' in cur:
+            for w in range(15,min(last,17)+1):
+                weeks[w] = api.fetch_week(mapping['league_id'],w,ctx['season'],fetcher,now)
+            raw['winners-bracket.json'] = {'bracket':bracket}
+            raw.update({f'week-{w:02}.json':p for w,p in weeks.items() if w>=15})
+            ds = derive_postseason(ds,mapping,ctx,bracket,weeks)
     # Reuse the original timestamp when facts are unchanged, avoiding empty refresh commits.
     ds = bd.derive_dataset(ds,ds['games'],ds.site['league']['current_season_through_week'],base.site['league']['generated_at_utc'])
     changed_facts = df.render(ds) != df.render(base)
@@ -325,23 +370,38 @@ def run(data, fetcher=None, now=None, owner_changes=None):
         ds = bd.derive_dataset(ds,ds['games'],ds.site['league']['current_season_through_week'],ctx['fetched_at_utc'])
     notes = [f"{ctx['season']}: verified regular season through Week {ds.site['league']['current_season_through_week']}."]
     archives = {}
-    if bd.current_season(ds.site).get('phase') == 'Complete':
+    current = bd.current_season(ds.site)
+    rnd = current.get('postseason_through_round', 0)
+    if rnd:
+        notes.append(f"Verified playoff results through the {ROUNDS[rnd]} (Week {14+rnd}).")
+    elif 'playoff_bracket' in current:
+        notes.append('Official quarterfinal pairings verified. No playoff winners confirmed yet.')
+    if current.get('pending_playoff_round'):
+        pending_week = current['pending_playoff_round']['week']
+        notes.append(f"Week {pending_week} scores are awaiting Sleeper bracket confirmation. "
+                     "These scores are shown as pending and excluded from results and records. The next run will retry.")
+    if current.get('phase') == 'Complete':
         notes.append('Championship verified. Finished season remains visible until the next completed Week 1.')
         try:
             next_league = successor(mapping,fetcher)
         except api.FetchError:
             next_league = None
             notes.append('Next-season discovery was unavailable; retrying next scheduled run. Current scores can still publish.')
-        if next_league and next_league.get('status') in ('in_season','complete'):
+        if next_league and next_league.get('status') in ('pre_draft','drafting'):
+            notes.append(f"Linked {mapping['season']+1} league found. Waiting for a completed Week 1.")
+        if next_league and next_league.get('status') in ('in_season','post_season','complete'):
             nextctx = api.fetch_context(next_league['league_id'],fetcher,now)
+            require(nextctx['league_id'] == next_league['league_id'], 'Successor league ID differs from the linked league.')
+            require(nextctx['status'] not in ('post_season','complete'),
+                    'New season already reached playoffs; review the missed rollover before publishing.')
             if type(nextctx.get('last_scored_leg')) is int and nextctx['last_scored_leg'] >= 1:
+                require(nextctx['last_scored_leg'] <= 14, 'New season already reached playoffs; review the missed rollover before publishing.')
                 old_ds, old_map, old_year = ds,mapping,mapping['season']
                 nextweeks = {w:api.fetch_week(nextctx['league_id'],w,nextctx['season'],fetcher,now) for w in range(1,min(nextctx['last_scored_leg'],14)+1)}
                 ds,mapping = rollover(ds,mapping,nextctx,nextweeks,owner_changes)
-                require(nextctx['last_scored_leg'] <= 14, 'New season already reached playoffs; run rollover before its postseason.')
                 archives = {f'sleeper/archive/{old_year}/{f}':t for f,t in bundle_text(old_ds,old_map).items()}
                 archives.update({f'sleeper/archive/{old_year}/raw/{f}':json.dumps(value,indent=2)+'\n' for f,value in raw.items()})
-                for f in ('transactions.json','sleeper-sample.js','playoff-predictor.js'):
+                for f in ('transactions.json','sleeper-sample.js','playoff-predictor.js','playoff-paths.js'):
                     if (data/f).exists(): archives[f'sleeper/archive/{old_year}/{f}'] = (data/f).read_text()
                 raw = {'context.json':nextctx,**{f'week-{w:02}.json':p for w,p in nextweeks.items()}}
                 ctx = nextctx
@@ -398,19 +458,24 @@ def main(argv=None):
             # Every candidate byte has passed verification before any working-tree mutation.
             for f,t in changed.items():
                 target = args.data_dir/f; target.parent.mkdir(parents=True,exist_ok=True)
-                with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=target.parent,delete=False) as out:
+                with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',newline='',dir=target.parent,delete=False) as out:
                     out.write(t); temp = out.name
                 os.replace(temp,target)
         cur = bd.current_season(ds.site)
-        fields = dict(status='ready' if changed else 'nothing',season=cur['year'],week=ds.site['league']['current_season_through_week'],files_changed=len(changed))
+        fields = dict(status='ready' if changed else 'nothing',season=cur['year'],week=ds.site['league']['current_season_through_week'],
+                      phase=cur.get('phase', 'Regular Season'),round=cur.get('postseason_through_round', 0),files_changed=len(changed))
         code = 0 if changed else 10
-        lines = ['## Season update','',*['- '+n for n in notes],'',f"{'Dry run: would change' if args.dry_run else 'Changed'} {len(changed)} files.",'',*['- `site-data/'+f+'`' for f in changed]]
+        lines = ['## Season update','',f"{cur['year']} · {fields['phase']} · Regular season through Week {fields['week']} · Verified playoff rounds: {fields['round']}/3",
+                 '',*['- '+n for n in notes],'',f"{'Dry run: would change' if args.dry_run else 'Changed'} {len(changed)} files.",'',*['- `site-data/'+f+'`' for f in changed]]
+    except bd.NothingToPublish as error:
+        code, fields = 10, dict(status='nothing')
+        lines = ['## Season update', '', str(error)]
     except (bd.GateError,api.FetchError,KeyError,ValueError,TypeError,OSError) as error:
         code = 2
         fields = dict(status='blocked')
         lines = ['## Season update blocked','','Nothing was published.','',str(error),'','See docs/season-automation.md for recovery steps.']
     report = '\n'.join(lines)+'\n'; print(report)
-    if args.report: args.report.write_text(report)
+    if args.report: args.report.write_text(report, encoding='utf-8')
     if args.github_output:
         with args.github_output.open('a') as out:
             out.write(''.join(f'{k}={v}\n' for k,v in fields.items()))

@@ -3,6 +3,14 @@ import numpy as np
 from predict import pairings,rank_bounds,forecast
 
 class ProofTests(unittest.TestCase):
+ def test_forecast_window_uses_playoff_phase_and_regular_cutoff(self):
+  from predict import forecast_window
+  season=dict(regular_season_weeks=14)
+  self.assertEqual([w for w in range(1,18) if forecast_window(season,w)],list(range(2,14)))
+  for phase in ['Postseason','Complete']:
+   self.assertFalse(forecast_window(dict(season,phase=phase,postseason_through_round=0),13))
+  self.assertTrue(forecast_window(dict(season,phase='Regular Season'),2))
+
  def test_bounds_match_exhaustive_all_outcomes_including_ties(self):
   pairs=[(0,1),(2,3),(0,2),(1,3)]
   for units in [[0,0,0,0],[4,1,2,3],[0,6,4,2]]:

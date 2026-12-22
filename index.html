@@ -7,13 +7,13 @@
   <meta name="color-scheme" content="light dark">
   <title>Sparty On — League History</title>
   <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=3"><link rel="stylesheet" href="assets/sparty.css">
+  <link rel="stylesheet" href="assets/styles.css?v=rookie-1"><link rel="stylesheet" href="assets/sparty.css">
   <script type="text/plain" data-sparty-src="site-data/site-data.js"></script>
   <script type="text/plain" data-sparty-src="site-data/sleeper-sample.js"></script>
   <script type="text/plain" data-sparty-src="assets/sleeper.js?v=season-automation-1"></script>
   <script type="text/plain" data-sparty-src="assets/shared.js"></script>
   <script type="text/plain" data-sparty-src="assets/theme.js"></script><script type="text/plain" data-sparty-src="assets/sparty.js?v=timer-fix-2"></script><script type="text/plain" data-sparty-src="assets/suggestion-box.js"></script>
-  <script type="text/plain" data-sparty-src="assets/home.js?v=season-automation-1"></script><script type="text/plain" data-sparty-src="assets/sparty-dialogue.js?v=5"></script><script type="text/plain" data-sparty-src="assets/home-intro.js?v=7"></script>
+  <script type="text/plain" data-sparty-src="assets/home.js?v=season-automation-2"></script><script type="text/plain" data-sparty-src="assets/sparty-dialogue.js?v=5"></script><script type="text/plain" data-sparty-src="assets/home-intro.js?v=7"></script>
   <link rel="stylesheet" href="assets/sparty-dialogue.css?v=1">
   <script type="text/plain" data-sparty-src="assets/freshness.js?v=page-sync-2"></script>
   <script src="assets/data-refresh.js?v=3" defer></script>
@@ -35,19 +35,20 @@
       <p class="landing-intro">I didn't want to keep all of this to myself so here you go. Hope you all get some enjoyment out of it. If not, feel free to throw a suggestion in the suggestion box at the bottom of the page. Cheers, -TT.</p>
     </section>
     <section class="home-ticker" aria-labelledby="ticker-title" aria-roledescription="carousel">
+      <a id="home-season-link" href="current-season.html#playoffs" hidden></a>
       <div class="ticker-topline"><div><p class="eyebrow">AROUND THE LEAGUE</p><h2 id="ticker-title">Latest results</h2></div><p id="ticker-status" role="status">Loading the latest completed week…</p></div>
       <div id="ticker-content" hidden>
         <div class="ticker-stage" id="ticker-stage" aria-live="off" aria-roledescription="slide"></div>
         <div id="ticker-leaders" class="ticker-leaders" hidden><p>TOP SCORERS</p><div id="ticker-leaders-body" class="ticker-leaders-body"></div></div>
-        <div class="ticker-bottom"><span id="ticker-counter"></span><div class="ticker-controls"><button type="button" id="ticker-prev" aria-label="Previous matchup">←</button><button type="button" id="ticker-pause" aria-pressed="false">Pause</button><button type="button" id="ticker-next" aria-label="Next matchup">→</button></div></div>
+        <div class="ticker-bottom" id="ticker-navigation"><span id="ticker-counter"></span><div class="ticker-controls"><button type="button" id="ticker-prev" aria-label="Previous matchup">←</button><button type="button" id="ticker-pause" aria-pressed="false">Pause</button><button type="button" id="ticker-next" aria-label="Next matchup">→</button></div></div>
         <p class="sr-only" id="ticker-announcement" role="status"></p>
       </div>
       <noscript><p>Enable JavaScript to view the local results ticker.</p></noscript>
     </section>
     <section class="explore" aria-labelledby="explore-title">
-      <div class="explore-heading"><h2 id="explore-title">Explore the league</h2></div>
+      <div class="explore-heading"><h2 id="explore-title">Explore the league</h2><a class="rookie-link" href="current-season.html#draft-picks">2027 rookie draft picks <span aria-hidden="true">→</span></a></div>
       <div class="page-tiles">
-        <a class="page-tile" href="current-season.html"><span class="tile-title">Current Season</span><span class="tile-description">Standings, weekly results and the owners setting the pace.</span></a>
+        <a class="page-tile" href="current-season.html"><span class="tile-title">Current Season</span><span class="tile-description" id="season-description">Standings, weekly results and the owners setting the pace.</span></a>
         <a class="page-tile" href="seasons.html"><span class="tile-title">Past Seasons</span><span class="tile-description">Relive each season, from the opening week to the championship.</span></a>
         <a class="page-tile" href="owners.html"><span class="tile-title">Owners</span><span class="tile-description">Career records, season histories and every team behind the name.</span></a>
         <a class="page-tile" href="records.html"><span class="tile-title">Records</span><span class="tile-description">The highest scores, biggest wins and benchmarks of league history.</span></a>

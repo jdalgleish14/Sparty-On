@@ -241,7 +241,7 @@ class GatesRefuseUnsafeData(unittest.TestCase):
     def test_unknown_league_status_is_refused(self):
         raw, ctx = self.week5()
         ctx["status"] = "archived"
-        self.refused(raw, ctx, "expected in_season or complete")
+        self.refused(raw, ctx, "expected in_season, post_season or complete")
 
     def test_payload_from_another_league_or_season_is_refused(self):
         raw, ctx = self.week5()

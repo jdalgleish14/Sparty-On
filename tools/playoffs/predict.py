@@ -121,6 +121,12 @@ def forecast(d,trials=50000,seed=20261029,prior_weeks=4):
     rows.sort(key=lambda r:(-r['playoff_pct'],r['average_seed'],r['owner']))
     return dict(schema=1,rules=RULES,season=d['year'],through_week=d['cutoff'],source_hash=d['source_hash'],games_hash=d['games_hash'],schedule_hashes=d['schedule_hashes'],trials=trials,random_seed=seed,score_signature=d['scores'].tolist(),standings_signature=[[s['owner_id'],s['wins'],s['losses'],s['ties'],s['points_for']] for s in d['standings']],model=dict(name='Shrunk current-season scoring',means=means.tolist(),prior_weeks=prior_weeks,pooled_weekly_sd=round(sd,3),future_ties='Not simulated; included in proof bounds'),teams=rows,remaining_schedule=[dict(week=w,games=[[d['ids'][a],d['ids'][b]] for a,b in ps]) for w,ps in future])
 
+def forecast_window(season, week):
+    return (season.get('phase', 'Regular Season') == 'Regular Season'
+            and not season.get('playoff_bracket') and not season.get('postseason_through_round')
+            and 2 <= week < season['regular_season_weeks'])
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--data',type=Path,default=Path('site-data'));parser.add_argument('--schedule',type=Path);parser.add_argument('--fetch',action='store_true');parser.add_argument('--trials',type=int,default=50000);parser.add_argument('--output',type=Path,default=Path('site-data/playoff-predictor.js'));args=parser.parse_args()
     schedule=args.schedule or args.data/'playoffs/raw'
@@ -128,8 +134,8 @@ def main():
     bundle=(args.data/'site-data.js').read_text().split('=',1)[1].strip().rstrip(';')
     site=json.loads(bundle); current=next(s for s in site['seasons'] if s['status']=='Current')
     regular_weeks=current['regular_season_weeks']
-    if current.get('postseason_through_round') or site['league']['current_season_through_week'] < 2:
-        print('Forecast not needed: postseason or fewer than two completed weeks.'); return
+    if not forecast_window(current, site['league']['current_season_through_week']):
+        print('Forecast skipped outside the active regular-season prediction window.'); return
     if args.fetch:
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'sleeper'))

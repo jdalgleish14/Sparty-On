@@ -10,7 +10,8 @@
     for (let day=0; day<=8; day++) {
       const calendar = new Date(Date.UTC(local.year,local.month-1,local.day+day));
       const dow = calendar.getUTCDay();
-      const times = dow === 2 ? [[6,0],[11,13],[12,43]] : dow === 3 ? [[8,13]] : [];
+      const playoffRetry = dow === 4 && [0, 11].includes(calendar.getUTCMonth());
+      const times = dow === 2 ? [[6,0],[11,13],[12,43]] : dow === 3 ? [[8,13]] : playoffRetry ? [[12,13]] : [];
       for (const [hour,minute] of times) {
         const target = Date.UTC(calendar.getUTCFullYear(),calendar.getUTCMonth(),calendar.getUTCDate(),hour,minute);
         let utc = target;
@@ -62,8 +63,14 @@
     }
     function render() {
       note.textContent = `League results — Last sync: ${format(generatedAt)} · Next sync (scheduled): ${format(nextSync(new Date()))}`;
+      const season = data?.seasons?.find(s => s.status === 'Current');
+      if (season?.phase === 'Complete') {
+        note.textContent = `${season.year} final results · Last published ${format(generatedAt)} · Next season check ${format(nextSync(new Date()))}`;
+      }
       if (document.getElementById('transactions-table')) {
-        note.textContent += ' · Transactions / Max PF: daily at 9 AM Eastern.';
+        note.textContent += season && data.league.current_season_through_week === season.regular_season_weeks
+          ? ' · Transactions checked daily at 9 AM Eastern. Max PF covers the regular season.'
+          : ' · Transactions / Max PF: daily at 9 AM Eastern.';
       }
     }
     render();

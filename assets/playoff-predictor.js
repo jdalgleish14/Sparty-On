@@ -3,7 +3,20 @@
   const $ = id => document.getElementById(id);
   const p = window.SPARTY_PLAYOFFS, d = window.SPARTY_ON_DATA, api = window.SpartyScenarios;
   const season=d?.seasons?.find(s=>s.status==='Current');
-  if(season?.postseason_through_round){ if($('playoff-predictor')) { $('playoff-status').textContent=season.phase==='Complete' ? 'Season complete. Final results are on the Standings tab.' : 'Playoffs are underway. The official bracket is on the Standings tab.'; $('playoff-content').hidden=true; } return; }
+  // The official bracket takes precedence even before its first result is final.
+  if (season?.phase === 'Postseason' || season?.phase === 'Complete' || season?.playoff_bracket) return;
+  const regularFinal = season && d.validation_report?.status === 'PASS' &&
+    d.league.current_season_through_week === season.regular_season_weeks;
+  if (regularFinal) {
+    const ordered = [...d.current_standings].sort((a,b) => (2*b.wins+b.ties)-(2*a.wins+a.ties) || b.points_for-a.points_for);
+    const last = ordered[7], next = ordered[8];
+    if (last && next && 2*last.wins+last.ties === 2*next.wins+next.ties && last.points_for === next.points_for) {
+      const message = 'The last playoff spot is tied on final record and total PF. A commissioner ruling is needed.';
+      $('bracket-status').textContent = message;
+      $('playoff-status').textContent = message;
+      return;
+    }
+  }
   const el = (tag, text) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; return node; };
   // Use the same exported ranks as the current standings table, independent of forecasts.
   // Fixed paths: 1/8 meets 4/5; 2/7 meets 3/6. No reseeding.
@@ -31,23 +44,17 @@
       match(rounds[1],'Semifinal 1',[[null,'Winner of Game 1'],[null,'Winner of Game 2']]);
       match(rounds[1],'Semifinal 2',[[null,'Winner of Game 3'],[null,'Winner of Game 4']]);
       match(rounds[2],'Final',[[null,'Winner of Semifinal 1'],[null,'Winner of Semifinal 2']]);
-      $('bracket-status').textContent = 'If the season ended today · Standings through Week '+d.league.current_season_through_week;
+      $('bracket-status').textContent = regularFinal
+        ? 'Provisional matchups based on the final standings. Waiting for the official Sleeper bracket.'
+        : 'If the season ended today · Standings through Week '+d.league.current_season_through_week;
       bracket.hidden = false;
     } else $('bracket-status').textContent = 'Bracket is waiting for complete current standings.';
   }
 
-  if (!$('playoff-predictor')) return;
+  if (regularFinal || !$('playoff-predictor')) return;
   const fail = text => { $('playoff-status').textContent = text; $('playoff-content').hidden = true; };
   if(d?.league?.current_season_through_week < 2) return fail('Predictions begin after two completed weeks.');
-  // At the cutoff, identical final record and PF leave the last berth unresolved.
-  if (season && d.validation_report?.status === 'PASS' && d.league.current_season_through_week === season.regular_season_weeks) {
-    const ordered = [...d.current_standings].sort((a,b) => (2*b.wins+b.ties)-(2*a.wins+a.ties) || b.points_for-a.points_for);
-    const last = ordered[7], next = ordered[8];
-    if (last && next && 2*last.wins+last.ties === 2*next.wins+next.ties && last.points_for === next.points_for) {
-      return fail('The last playoff spot is tied on final record and total PF. A commissioner ruling is needed.');
-    }
-  }
-  if (!p || !api || !p.model.means) return fail('Predictions are waiting for the remaining schedule.');
+  if (!p?.model?.means || !api) return fail('Predictions are waiting for the remaining schedule.');
   const signature = d?.current_standings?.slice().sort((a,b) => a.owner_id.localeCompare(b.owner_id)).map(s => [s.owner_id,s.wins,s.losses,s.ties,s.points_for]);
   if (!d || d.validation_report?.status !== 'PASS' || p.season !== d.current_standings?.[0]?.year || p.through_week !== d.league.current_season_through_week || JSON.stringify(signature) !== JSON.stringify(p.standings_signature)) return fail('Predictions are being refreshed. Current standings are still available.');
   const ids = p.standings_signature.map(s => s[0]);

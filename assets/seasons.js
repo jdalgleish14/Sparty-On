@@ -32,7 +32,9 @@
       for (let week=1;week<=weeks;week++) if (regular.filter(g => g.week === week).length !== season.team_count/2) throw Error('Incomplete week');
       if (championship && !yearGames.some(g => g.round === 'Championship' && g.owner_id === championship.champion_owner_id && g.opponent_owner_id === championship.runner_up_owner_id && g.points_for === championship.champion_score && g.points_against === championship.runner_up_score)) throw Error('Championship mismatch');
     }
-    $('year-select').innerHTML = '<option value="" selected>Select a Season</option>' + seasons.map(s => `<option value="${s.year}">${s.year}${s.status === 'Current' ? (s.phase === 'Complete' ? ' · Final' : s.phase === 'Postseason' ? ' · Playoffs' : ' · In progress') : ''}</option>`).join('');
+    const seasonLabel = s => s.status === 'Complete' || s.phase === 'Complete' ? 'Final'
+      : cutoff === s.regular_season_weeks ? 'Playoffs' : 'In progress';
+    $('year-select').innerHTML = '<option value="" selected>Select a Season</option>' + seasons.map(s => `<option value="${s.year}">${s.year}${s.status === 'Current' ? ' · '+seasonLabel(s) : ''}</option>`).join('');
     const sections=[...$('seasons-page').children].filter(el => !el.classList.contains('season-intro') && el.tagName !== 'FOOTER');
     sections.forEach(el => { el.hidden=true; });
     const gameCard = g => {
@@ -47,22 +49,34 @@
       $('week-select').innerHTML = Array.from({length:weeks},(_,i) => `<option value="${i+1}">Week ${i+1}</option>`).join('');
       $('week-select').value=String(week);
       const rows=yearGames.filter(g => g.stage === 'Regular Season' && g.week === week);
-      set('weekly-context',`${season.year} · Week ${week} · ${rows.length} completed matchups${season.status === 'Current' ? ' · In progress' : ''}`);
+      set('weekly-context',`${season.year} · Week ${week} · ${rows.length} completed matchups`);
       $('season-week-games').innerHTML=rows.map(gameCard).join('');
     }
     function renderYear(year) {
       const entry=byYear.get(Number(year)); if (!entry) throw Error('Invalid selection');
       const {season,summary,games:yearGames,championship}=entry;
       const isCurrent=season.status === 'Current', weeks=isCurrent ? cutoff : season.regular_season_weeks;
+      const regularFinal=weeks===season.regular_season_weeks;
+      const round=season.postseason_through_round || 0;
+      const pendingWeek=season.pending_playoff_round?.week;
+      const playoffSummary=pendingWeek ? `Week ${esc(pendingWeek)} scores await Sleeper confirmation. <a href="current-season.html#playoffs">View the playoff bracket</a>`
+        : round===2 ? 'Semifinals complete. The championship is next.'
+        : round===1 ? 'Quarterfinals complete. The semifinals are next.'
+        : 'Playoff results will appear here once verified.';
+      const summaryLabel=championship ? 'Season complete · Championship decided'
+        : pendingWeek ? `Playoffs · Week ${pendingWeek} pending`
+        : round ? `Playoffs · Through Week ${weeks+round}`
+        : regularFinal ? 'Regular season complete · Awaiting playoff results'
+        : `Through Week ${weeks} · Regular season in progress`;
       $('year-select').value=String(year);
       sections.forEach(el => { if (el.id !== 'race-section') el.hidden=false; });
       set('season-era',`${season.era.toUpperCase()} / ${season.team_count} TEAMS`);
       set('season-heading',`${year} season`);
-      set('season-subtitle',isCurrent ? season.phase === 'Complete' ? 'Season complete · Championship decided' : season.phase === 'Postseason' ? `Playoffs · Through Week ${14+season.postseason_through_round}` : `Through Week ${cutoff} · Regular season in progress` : `${season.regular_season_weeks} regular-season weeks · Championship decided`);
-      set('season-state',season.phase==='Complete' || !isCurrent ? 'COMPLETED SEASON' : season.phase==='Postseason' ? 'CURRENT · PLAYOFFS' : 'CURRENT · IN PROGRESS');
-      set('standings-chip',isCurrent ? `Through Week ${cutoff}` : 'Final regular season');
-      set('postseason-chip',championship ? 'Final' : season.postseason_through_round ? 'In progress' : 'Not yet played');
-      set('season-footer',`${year} · ${isCurrent ? `Through Week ${cutoff} · In progress` : 'Completed season'} · Read-only snapshot`);
+      set('season-subtitle',isCurrent ? summaryLabel : `${weeks} regular-season weeks · Championship decided`);
+      set('season-state',championship ? 'COMPLETED SEASON' : 'CURRENT · '+seasonLabel(season).toUpperCase());
+      set('standings-chip',regularFinal ? 'Final regular season' : `Through Week ${weeks}`);
+      set('postseason-chip',championship ? 'Final' : pendingWeek ? 'Pending confirmation' : round ? 'In progress' : 'Awaiting results');
+      set('season-footer',`${year} · ${summaryLabel} · Read-only snapshot`);
       const ranked=[...summary].sort((a,b) => b.wins-a.wins || a.losses-b.losses || b.points_for-a.points_for || a.owner_id.localeCompare(b.owner_id));
       const champion=championship&&summary.find(row=>row.owner_id===championship.champion_owner_id);
       const runnerUp=championship&&summary.find(row=>row.owner_id===championship.runner_up_owner_id);
@@ -76,7 +90,7 @@
       $('season-metrics').innerHTML=metrics.map(([label,row,detail]) => `<div class="season-metric"><span>${label}</span><strong>${row?esc(row.team):'To be decided'}</strong><small>${row?esc(owners.get(row.owner_id))+(detail?` · ${esc(detail)}`:''):'Season in progress'}</small></div>`).join('');
       $('historic-standings').innerHTML=ranked.map((row,i) => `<tr data-owner="${esc(row.owner_id)}"><td class="rank-number">${i+1}</td><td class="owner-cell"><strong>${esc(owners.get(row.owner_id))}</strong><span class="team-name">${esc(row.team)}</span></td><td class="numeric standing-record">${row.wins}–${row.losses}–${row.ties}</td><td class="numeric">${num(row.points_for)}</td><td class="numeric">${num(row.points_against)}</td><td class="numeric">${num(row.average_points_for)}</td><td class="numeric ${row.average_margin >= 0 ? 'positive' : 'negative'}">${signed(row.average_margin)}</td></tr>`).join('');
       const winnerTeam=championship && summary.find(row => row.owner_id===championship.champion_owner_id)?.team;
-      $('season-honors').innerHTML=championship ? `<div class="honors-card"><small>CHAMPION</small><strong>${esc(championship.champion_owner_name)}</strong><span>${esc(winnerTeam)} · defeated ${esc(championship.runner_up_owner_name)} ${num(championship.champion_score)}–${num(championship.runner_up_score)}</span><button class="sparty-peek sparty-champion" type="button" aria-label="Celebrate this championship with Sparty"><span class="sparty-peek-sprite" aria-hidden="true"></span></button></div>` : '<p class="honors-empty">No postseason results yet. The season is in progress.</p>';
+      $('season-honors').innerHTML=championship ? `<div class="honors-card"><small>CHAMPION</small><strong>${esc(championship.champion_owner_name)}</strong><span>${esc(winnerTeam)} · defeated ${esc(championship.runner_up_owner_name)} ${num(championship.champion_score)}–${num(championship.runner_up_score)}</span><button class="sparty-peek sparty-champion" type="button" aria-label="Celebrate this championship with Sparty"><span class="sparty-peek-sprite" aria-hidden="true"></span></button></div>` : `<p class="honors-empty">${playoffSummary}</p>`;
       if (championship) window.SpartyMascot?.mount($('season-honors'));
       const rounds=['Quarterfinal','Semifinal','Championship'];
       $('postseason-rounds').innerHTML=rounds.map(round => {
@@ -84,7 +98,7 @@
         return rows.length ? `<div class="round-block"><h3>${round === 'Quarterfinal' ? 'Quarterfinals' : round === 'Semifinal' ? 'Semifinals' : 'Championship'} · ${rows.length} ${rows.length===1 ? 'game' : 'games'}</h3><div class="round-games">${rows.map(gameCard).join('')}</div></div>` : '';
       }).join('');
       const analytics = window.buildSeasonAnalytics(d,season,weeks);
-      set('year-detail-context',`${year} regular season · ${isCurrent ? `Through Week ${cutoff} · In progress` : 'Completed season'}`);
+      set('year-detail-context',`${year} regular season · ${regularFinal ? 'Final' : `Through Week ${weeks}`}`);
       set('year-bonus-note',`The top ${Math.floor(season.team_count/2)} weekly scores earn a bonus win; the rest receive a bonus loss. Ties at the cutoff follow workbook roster order. Ranked by combined wins, then points for.`);
       const ownerCell = row => `<td class="owner-cell"><strong>${esc(owners.get(row.owner_id))}</strong><span class="team-name">${esc(row.team)}</span></td>`;
       const record = row => `${row.wins}–${row.losses}${row.ties ? `–${row.ties}` : ''}`;

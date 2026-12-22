@@ -84,7 +84,8 @@ def verify_dir(directory):
     weeks_beyond = [g for g in games if g["year"] == year and g["stage"] == "Regular Season" and g["week"] > cutoff]
     # Automated postseason retains a regular-season cutoff and tracks playoff rounds separately.
     current_post = [g for g in games if g["year"] == year and g["stage"] == "Postseason"]
-    if current_post or cur.get("postseason_through_round"):
+    if (current_post or cur.get("phase") in ("Postseason", "Complete")
+            or any(k in cur for k in ("postseason_through_round", "playoff_bracket", "pending_playoff_round"))):
         from season_sync import validate_published_postseason
         try:
             validate_published_postseason(site)

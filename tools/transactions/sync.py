@@ -8,6 +8,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools' / 'sleeper'))
+from build import current_season, regular_season_limit
+from datafiles import parse_site_js
 from sleeper_api import get_json, utc_now
 
 CATEGORIES = {'trade': 'trades', 'free_agent': 'free_agents', 'waiver': 'waivers'}
@@ -109,7 +111,39 @@ def max_points(settings):
     return round(whole + decimal / 100, 2)
 
 
-def build(fetch=get_json, now=utc_now):
+def regular_max_pf(league, config, rosters, regular_weeks, previous):
+    """Keep the last regular-season totals independent of later transaction updates."""
+    week = (league.get('settings') or {}).get('last_scored_leg')
+    # Sleeper may transition to post_season as soon as the last regular week closes.
+    if type(week) is int and 1 <= week <= regular_weeks:
+        return week, {r['roster_id']: max_points(r.get('settings') or {}) for r in rosters}
+    if league.get('status') not in ('post_season', 'complete') and not (
+            type(week) is int and week > regular_weeks):
+        return None, {}
+
+    # A later cumulative value cannot establish what a team scored in the regular season.
+    if (not isinstance(previous, dict) or previous.get('league_id') != config['league_id']
+            or previous.get('season') != config['season']
+            or previous.get('max_pf_through_week') != regular_weeks):
+        return None, {}
+    teams = previous.get('teams')
+    if not isinstance(teams, list) or len(teams) != len(config['rosters']):
+        return None, {}
+    saved = {}
+    for team in teams:
+        if not isinstance(team, dict):
+            return None, {}
+        rid, value = team.get('roster_id'), team.get('max_pf')
+        if (type(rid) is not int or rid in saved or str(rid) not in config['rosters']
+                or team.get('owner_id') != config['rosters'][str(rid)]
+                or (value is not None and (type(value) not in (int, float)
+                                           or not math.isfinite(value) or value < 0))):
+            return None, {}
+        saved[rid] = value
+    return regular_weeks, saved
+
+
+def build(fetch=get_json, now=utc_now, previous=None):
     config = json.loads((ROOT / 'site-data/sleeper/owner_map.json').read_text())
     league_id = config['league_id']
     league = fetch(f'/league/{league_id}')
@@ -122,6 +156,11 @@ def build(fetch=get_json, now=utc_now):
     pinned = config.get('sleeper_user_ids', {})
     if pinned and any(pinned.get(str(r['roster_id'])) != r.get('owner_id') for r in rosters):
         raise ValueError('Sleeper ownership differs from pinned accounts; review owner mapping')
+    current = current_season(parse_site_js((ROOT / 'site-data/site-data.js').read_text(encoding='utf-8')))
+    if current['year'] != config['season']:
+        raise ValueError('Season differs from pinned owner map; review rollover first')
+    regular_weeks = regular_season_limit(current, league.get('settings') or {})
+    max_week, potential = regular_max_pf(league, config, rosters, regular_weeks, previous)
     # Include week 0 and every NFL leg, independent of the published scoring cutoff.
     batches = [fetch(f'/league/{league_id}/transactions/{week}') for week in range(0, 19)]
     totals = count_transactions(batches, config['rosters'])
@@ -130,21 +169,20 @@ def build(fetch=get_json, now=utc_now):
         rid = roster['roster_id']
         user = users.get(roster.get('owner_id'), {})
         name = (user.get('metadata') or {}).get('team_name') or user.get('display_name') or f'Team {rid}'
-        settings = roster.get('settings') or {}
-        rows.append(dict(max_pf=max_points(settings), roster_id=rid, owner_id=config['rosters'][str(rid)], team=name, **totals[rid]))
+        rows.append(dict(max_pf=potential.get(rid), roster_id=rid, owner_id=config['rosters'][str(rid)], team=name, **totals[rid]))
     players = fetch('/players/nfl')
     if not isinstance(players, dict):
         raise ValueError('Invalid player directory')
     histories = transaction_histories(batches, config['rosters'], players, {row['roster_id']: row['team'] for row in rows})
     for row in rows:
         row['history'] = histories[row['roster_id']]
-    return dict(history_version=1, max_pf_through_week=(league.get('settings') or {}).get('last_scored_leg'), league_id=league_id, season=config['season'], fetched_at_utc=now(), weeks_scanned=list(range(19)), teams=sorted(rows, key=lambda r: r['roster_id']))
+    return dict(history_version=1, max_pf_through_week=max_week, league_id=league_id, season=config['season'], fetched_at_utc=now(), weeks_scanned=list(range(19)), teams=sorted(rows, key=lambda r: r['roster_id']))
 
 
 def main():
-    result = build()  # All requests and validation finish before touching published data.
     target = ROOT / 'site-data/transactions.json'
     previous = json.loads(target.read_text()) if target.exists() else None
+    result = build(previous=previous)  # Validate all requests before touching published data.
     # Record successful checks even when totals have not changed. Keep the
     # original change timestamp for consumers that already use it.
     if previous and {k:v for k,v in previous.items() if k not in ('fetched_at_utc', 'checked_at_utc')} == {k:v for k,v in result.items() if k not in ('fetched_at_utc', 'checked_at_utc')}:

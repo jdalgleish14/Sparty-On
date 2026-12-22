@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'self' https://api.sleeper.app; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <title>Current Season — Sparty On</title>
   <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
@@ -12,23 +12,26 @@
   <script type="text/plain" data-sparty-src="assets/shared.js"></script>
   <script type="text/plain" data-sparty-src="assets/theme.js"></script><script type="text/plain" data-sparty-src="assets/suggestion-box.js"></script>
   <script type="text/plain" data-sparty-src="assets/season-analytics.js"></script>
-  <script type="text/plain" data-sparty-src="assets/app.js?v=season-automation-1"></script>
+  <script type="text/plain" data-sparty-src="assets/app.js?v=season-automation-2"></script>
   <script type="text/plain" data-sparty-src="assets/standings-race.js"></script>
   <script type="text/plain" data-sparty-src="assets/schedule-swap.js"></script>
   <script type="text/plain" data-sparty-src="assets/schedule-swap-ui.js"></script>
   <script type="text/plain" data-sparty-src="assets/transactions.js?v=20261028"></script>
   <script type="text/plain" data-sparty-src="assets/freshness.js?v=page-sync-2"></script>
   <script type="text/plain" data-sparty-src="assets/transaction-history.js?v=20261028"></script>
-<script type="text/plain" data-sparty-src="assets/season-sections.js?v=20261028"></script>
+<script type="text/plain" data-sparty-src="assets/season-sections.js?v=rookie-picks-1"></script>
+<script type="text/plain" data-sparty-src="site-data/rookie-picks.js"></script>
+<script type="text/plain" data-sparty-src="assets/rookie-picks-refresh.js?v=1"></script>
+<script type="text/plain" data-sparty-src="assets/rookie-picks.js?v=1"></script>
 <script type="text/plain" data-sparty-src="site-data/playoff-predictor.js"></script>
 <script type="text/plain" data-sparty-src="site-data/playoff-paths.js"></script>
 <script type="text/plain" data-sparty-src="assets/playoff-scenarios.js?v=3"></script>
-<script type="text/plain" data-sparty-src="assets/postseason.js?v=1"></script>
-<script type="text/plain" data-sparty-src="assets/playoff-predictor.js?v=9"></script>
-<script src="assets/data-refresh.js?v=playoff-paths" defer></script>
-<link rel="stylesheet" href="assets/season-sections.css?v=20261028"><link rel="stylesheet" href="assets/playoff-predictor.css?v=10"></head>
+<script type="text/plain" data-sparty-src="assets/postseason.js?v=2"></script>
+<script type="text/plain" data-sparty-src="assets/playoff-predictor.js?v=10"></script>
+<script src="assets/data-refresh.js?v=rookie-picks-1" defer></script>
+<link rel="stylesheet" href="assets/season-sections.css?v=2"><link rel="stylesheet" href="assets/playoff-predictor.css?v=10"><link rel="stylesheet" href="assets/rookie-picks.css?v=1"></head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to standings</a>
+  <a class="skip-link" href="#main">Skip to season details</a>
   <header class="masthead">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Sparty On home"><span class="crest" aria-hidden="true"><img src="assets/spartan-helmet.png" alt=""></span><span><strong>SPARTY ON</strong><small>THE LEAGUE. THE LEGACY.</small></span></a>
@@ -41,9 +44,9 @@
     <noscript><p class="load-status">Enable JavaScript in your browser to view this local snapshot. No internet connection is needed.</p></noscript>
     <div id="homepage" hidden>
       <section class="intro" aria-labelledby="page-title">
-        <div><p class="eyebrow" id="era-label"></p><h1 id="page-title">Current season</h1><p class="intro-copy">Dig deeper on the current season.</p></div>
+        <div><p class="eyebrow" id="era-label"></p><h1 id="page-title">Current season</h1><p class="intro-copy" id="season-intro">Explore standings, results and team trends.</p></div>
         <div class="freshness"><strong id="freshness"></strong><span><i aria-hidden="true"></i> Current season · In progress</span></div>
-      </section><div class="season-section-tabs" role="tablist" aria-label="Current season sections"><button type="button" role="tab" id="tab-standings" aria-controls="view-standings" data-season-tab="standings">Standings</button><button type="button" role="tab" id="tab-playoffs" aria-controls="view-playoffs" data-season-tab="playoffs">Playoff Predictor</button><button type="button" role="tab" id="tab-results" aria-controls="view-results" data-season-tab="results">Results</button><button type="button" role="tab" id="tab-transactions" aria-controls="view-transactions" data-season-tab="transactions">Transactions</button><button type="button" role="tab" id="tab-analytics" aria-controls="view-analytics" data-season-tab="analytics">Analytics</button></div><section id="view-standings" class="season-view" role="tabpanel" aria-labelledby="tab-standings" tabindex="0"><section class="panel standings" aria-labelledby="standings-title">
+      </section><div class="season-section-tabs" role="tablist" aria-label="Current season sections"><button type="button" role="tab" id="tab-standings" aria-controls="view-standings" data-season-tab="standings">Standings</button><button type="button" role="tab" id="tab-playoffs" aria-controls="view-playoffs" data-season-tab="playoffs">Playoff Predictor</button><button type="button" role="tab" id="tab-results" aria-controls="view-results" data-season-tab="results">Results</button><button type="button" role="tab" id="tab-transactions" aria-controls="view-transactions" data-season-tab="transactions">Transactions</button><button type="button" role="tab" id="tab-draft-picks" aria-controls="view-draft-picks" data-season-tab="draft-picks">Draft Picks</button><button type="button" role="tab" id="tab-analytics" aria-controls="view-analytics" data-season-tab="analytics">Analytics</button></div><section id="view-standings" class="season-view" role="tabpanel" aria-labelledby="tab-standings" tabindex="0"><section class="panel standings" aria-labelledby="standings-title">
           <div class="section-heading"><div><h2 id="standings-title">Standings</h2></div><span class="chip">Regular season</span></div>
           <div class="table-tools"><p id="standings-context"></p><button id="reset-sort" type="button" hidden>Reset order</button></div>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Current standings; scroll horizontally for additional statistics">
@@ -55,7 +58,7 @@
           </div>
           <details class="stat-help"><summary>About these stats</summary><div class="table-notes"><p>Order: wins ↓, losses ↑, then points for ↓.</p><p>PF: points for · Max PF: Sleeper’s maximum potential points, including taxi players · PA: points against · Avg: score per game · +/−: average margin</p><p id="max-pf-status">Max PF will appear after the next successful daily Sleeper sync.</p><p class="mobile-hint">Swipe the table sideways to see every column.</p></div></details>
           <p id="sort-status" class="sr-only" role="status"></p>
-        </section><section class="panel projected-bracket" aria-labelledby="bracket-title">
+        </section><section id="bracket-panel" class="panel projected-bracket" aria-labelledby="bracket-title">
           <div class="section-heading"><h2 id="bracket-title">Playoff bracket</h2><span class="chip">Weeks 15–17</span></div>
           <p id="bracket-status" class="analytics-note" role="status">Waiting for current standings…</p>
           <p class="bracket-scroll-hint">Swipe to follow the bracket →</p>
@@ -112,7 +115,41 @@
           </table>
         </div>
         <details class="stat-help"><summary>About these stats</summary><p class="analytics-note">One move per completed transaction; each trade counts once for every participating team. Drop-only moves and unsuccessful claims are excluded. Total = trades + free agent pickups + waiver claims. Synced daily; tap a column to sort.</p></details>
-      </section></section><section id="view-analytics" class="season-view" role="tabpanel" aria-labelledby="tab-analytics" tabindex="0"><p id="analytics-context" class="sr-only"></p><div class="analytics-selector"><label for="analytics-view">Explore analytics</label><select id="analytics-view"><option value="bonus">Bonus standings</option><option value="luck">Luck standings</option><option value="trends">Weekly trends</option><option value="records">Season records</option><option value="swap">Schedule swap</option><option value="difficulty">Schedule difficulty</option></select></div><div data-analytics-view="bonus"><section class="panel analytics-panel" aria-labelledby="bonus-title">
+      </section></section><section id="view-draft-picks" class="season-view" role="tabpanel" aria-labelledby="tab-draft-picks" tabindex="0" hidden>
+        <section class="panel rookie-panel" aria-labelledby="rookie-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="rookie-title">Rookie draft picks</h2>
+              <p class="rookie-meta" id="rookie-summary"></p>
+            </div>
+            <div class="rookie-source" id="rookie-source" hidden>
+              <div><span id="rookie-stamp"></span> <time id="rookie-time"></time></div>
+              <span id="rookie-cadence"></span>
+            </div>
+          </div>
+          <p id="rookie-picks-status" role="status">Loading pick ownership…</p>
+          <div id="rookie-content" hidden>
+            <div class="rookie-tools">
+              <label for="rookie-owner">Picks held by</label>
+              <select id="rookie-owner" aria-controls="rookie-holdings rookie-board">
+                <option value="">All owners</option>
+              </select>
+              <p class="rookie-guide" id="rookie-guide">Each round shows who holds the original team’s pick. Teams are listed alphabetically. Draft order is not shown.</p>
+            </div>
+            <section id="rookie-holdings" aria-labelledby="rookie-holdings-title" hidden>
+              <h3 id="rookie-holdings-title" aria-live="polite" aria-atomic="true"></h3>
+              <div id="rookie-rounds"></div>
+            </section>
+            <div class="table-scroll rookie-scroll" role="region" aria-label="Pick ownership by original team and round" tabindex="0">
+              <table id="rookie-board" aria-describedby="rookie-guide" data-sync="off">
+                <caption class="sr-only">Draft picks by original team. Each row shows the original owner’s total holdings and the current owner of each pick.</caption>
+                <thead id="rookie-head"></thead>
+                <tbody id="rookie-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section><section id="view-analytics" class="season-view" role="tabpanel" aria-labelledby="tab-analytics" tabindex="0"><p id="analytics-context" class="sr-only"></p><div class="analytics-selector"><label for="analytics-view">Explore analytics</label><select id="analytics-view"><option value="bonus">Bonus standings</option><option value="luck">Luck standings</option><option value="trends">Weekly trends</option><option value="records">Season records</option><option value="swap">Schedule swap</option><option value="difficulty">Schedule difficulty</option></select></div><div data-analytics-view="bonus"><section class="panel analytics-panel" aria-labelledby="bonus-title">
           <div class="section-heading"><div><h2 id="bonus-title">Bonus standings</h2></div></div>
           <p class="analytics-description">Head-to-head record plus one top-half scoring result each week.</p>
           <div class="analytics-scroll" tabindex="0" role="region" aria-label="Bonus standings; scroll horizontally to see every column"><table class="analytics-table"><caption class="sr-only">Bonus standings through the approved current-season week.</caption><thead><tr><th scope="col">#</th><th scope="col">Owner / team</th><th scope="col" class="numeric" title="Position change from regular standings">Change</th><th scope="col" class="numeric">H2H</th><th scope="col" class="numeric">Top half</th><th scope="col" class="numeric">Combined</th><th scope="col" class="numeric">PF</th></tr></thead><tbody id="bonus-body"></tbody></table></div>
@@ -129,9 +166,9 @@
           <details class="stat-help"><summary>About these stats</summary><p class="analytics-note">Completed regular-season weeks only. Average margin is the average winning margin across that week’s matchups.</p></details>
         </section></div><div data-analytics-view="records"><section class="panel analytics-panel" aria-labelledby="season-records-title">
           <div class="section-heading"><div><h2 id="season-records-title">Season records</h2></div></div>
-          <p class="analytics-description">Highs and lows of the season so far.</p>
+          <p class="analytics-description">Regular-season highs and lows.</p>
           <div class="analytics-scroll" tabindex="0" role="region" aria-label="Season records; scroll horizontally to see every column"><table class="analytics-table"><caption class="sr-only">Season records through the approved current-season week.</caption><thead><tr><th scope="col">Record</th><th scope="col">Week</th><th scope="col" class="numeric">Value</th><th scope="col">Owner / team or matchup</th></tr></thead><tbody id="season-records-body"></tbody></table></div>
-          <details class="stat-help"><summary>About these stats</summary><p class="analytics-note">Current-season records only. All tied records are listed. These are in-progress benchmarks, not completed-season records.</p></details>
+          <details class="stat-help"><summary>About these stats</summary><p class="analytics-note">Includes regular-season games from this season only. All tied records are listed.</p></details>
         </section></div><div data-analytics-view="swap"><section class="panel swap-panel" id="schedule-swap-section" aria-labelledby="swap-title">
         <div class="section-heading"><div><h2 id="swap-title">Schedule Swap Analysis</h2></div><span class="chip" id="swap-context">Regular season</span></div>
         <p class="analytics-description">Compare actual records with results on every schedule. Select a team for its breakdown.</p>

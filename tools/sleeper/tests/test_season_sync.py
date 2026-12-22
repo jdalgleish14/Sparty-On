@@ -178,6 +178,20 @@ class SeasonAutomation(unittest.TestCase):
         for uid in m['sleeper_user_ids'].values():responses[f'/user/{uid}/leagues/nfl/2027']=[responses['/league/9999']]
         with tempfile.TemporaryDirectory() as path:
             write_dataset(ds,m,path)
+            # A linked preseason or a live, unscored Week 1 must not clear the prior title.
+            incoming=responses['/league/9999']
+            for status in ('pre_draft','drafting','in_season'):
+                incoming['status']=status
+                incoming['settings']['last_scored_leg']=0
+                held,planned,_=ss.run(path,lambda p:responses[p],lambda:'2027-08-15T12:00:00+00:00')
+                self.assertEqual(bd.current_season(held.site)['phase'],'Complete')
+                self.assertEqual(held['championships'],ds['championships'])
+                self.assertFalse(any(k.startswith('sleeper/archive/') for k in planned))
+            incoming['status']='post_season'
+            with self.assertRaisesRegex(bd.GateError,'already reached playoffs'):
+                ss.run(path,lambda p:responses[p])
+            incoming['status']='in_season'
+            incoming['settings']['last_scored_leg']=1
             out,changed,notes=ss.run(path,lambda p:responses[p],lambda:'2027-09-14T12:00:00+00:00')
             self.assertEqual(bd.current_season(out.site)['year'],2027)
             self.assertIn('sleeper/archive/2026/site-data.js',changed)
