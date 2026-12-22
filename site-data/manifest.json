@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-16T02:58:50+00:00",
+  "generated_at_utc": "2026-12-22T19:48:17+00:00",
   "source_sha256": "3da91a0c74f9c6c99f808d857634398b25599c73a26b022ad1cd58a1b7ce5e73",
   "publication_cutoff": {
     "current_season_through_week": 14
@@ -23,7 +23,7 @@
       "bytes": 33424
     },
     "league.json": {
-      "sha256": "c4985edd8b28c260cfedf0534db4c15085c2e99b025bee7b69af48b198083928",
+      "sha256": "2fbf1fe575342cb073f005a481e846a4c04e66c669848e19913db76974a6ebe0",
       "bytes": 200
     },
     "owner_careers.json": {
@@ -43,8 +43,8 @@
       "bytes": 63339
     },
     "seasons.json": {
-      "sha256": "6bf6b2c190ac648bdf8ba1db62d4eb2f77463962fbb9ad27eb8a267ae6cf709d",
-      "bytes": 8377
+      "sha256": "18de6db746adc67aa4efcece2d60dbb58defd86ac4824c38596f24e13eecc8a2",
+      "bytes": 11306
     },
     "validation_report.json": {
       "sha256": "ecd6118276d5d21794b669cc72765dad27c381e1e0d523eab8c7c9398a1da6c7",

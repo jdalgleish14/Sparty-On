@@ -45358,7 +45358,7 @@ window.SPARTY_ON_DATA = {
 "league":{
   "league_id": "league-primary",
   "league_name": "Sparty On",
-  "generated_at_utc": "2026-12-16T02:58:50+00:00",
+  "generated_at_utc": "2026-12-22T19:48:17+00:00",
   "current_season_through_week": 14,
   "sleeper_league_id": "1386532723459362816"
 },
@@ -50479,7 +50479,127 @@ window.SPARTY_ON_DATA = {
       "owner-spencer",
       "owner-wilson"
     ],
-    "sleeper_league_id": "1386532723459362816"
+    "sleeper_league_id": "1386532723459362816",
+    "phase": "Postseason",
+    "postseason_through_round": 0,
+    "playoff_bracket": [
+      {
+        "match_id": 1,
+        "round": "Quarterfinal",
+        "week": 15,
+        "team1_owner_id": "owner-brian",
+        "team2_owner_id": "owner-dan",
+        "from1": null,
+        "from2": null,
+        "team1_score": null,
+        "team2_score": null,
+        "winner_owner_id": null,
+        "loser_owner_id": null
+      },
+      {
+        "match_id": 2,
+        "round": "Quarterfinal",
+        "week": 15,
+        "team1_owner_id": "owner-tyler",
+        "team2_owner_id": "owner-jack",
+        "from1": null,
+        "from2": null,
+        "team1_score": null,
+        "team2_score": null,
+        "winner_owner_id": null,
+        "loser_owner_id": null
+      },
+      {
+        "match_id": 3,
+        "round": "Quarterfinal",
+        "week": 15,
+        "team1_owner_id": "owner-spencer",
+        "team2_owner_id": "owner-wilson",
+        "from1": null,
+        "from2": null,
+        "team1_score": null,
+        "team2_score": null,
+        "winner_owner_id": null,
+        "loser_owner_id": null
+      },
+      {
+        "match_id": 4,
+        "round": "Quarterfinal",
+        "week": 15,
+        "team1_owner_id": "owner-tj",
+        "team2_owner_id": "owner-alex",
+        "from1": null,
+        "from2": null,
+        "team1_score": null,
+        "team2_score": null,
+        "winner_owner_id": null,
+        "loser_owner_id": null
+      },
+      {
+        "match_id": 5,
+        "round": "Semifinal",
+        "week": 16,
+        "team1_owner_id": null,
+        "team2_owner_id": null,
+        "from1": 1,
+        "from2": 2,
+        "team1_score": null,
+        "team2_score": null,
+        "winner_owner_id": null,
+        "loser_owner_id": null
+      },
+      {
+        "match_id": 6,
+        "round": "Semifinal",
+        "week": 16,
+        "team1_owner_id": null,
+        "team2_owner_id": null,
+        "from1": 3,
+        "from2": 4,
+        "team1_score": null,
+        "team2_score": null,
+        "winner_owner_id": null,
+        "loser_owner_id": null
+      },
+      {
+        "match_id": 9,
+        "round": "Championship",
+        "week": 17,
+        "team1_owner_id": null,
+        "team2_owner_id": null,
+        "from1": 5,
+        "from2": 6,
+        "team1_score": null,
+        "team2_score": null,
+        "winner_owner_id": null,
+        "loser_owner_id": null
+      }
+    ],
+    "pending_playoff_round": {
+      "week": 15,
+      "games": [
+        {
+          "match_id": 1,
+          "team1_score": 160.28,
+          "team2_score": 96.92
+        },
+        {
+          "match_id": 2,
+          "team1_score": 87.0,
+          "team2_score": 74.98
+        },
+        {
+          "match_id": 3,
+          "team1_score": 125.1,
+          "team2_score": 99.88
+        },
+        {
+          "match_id": 4,
+          "team1_score": 83.66,
+          "team2_score": 101.96
+        }
+      ]
+    }
   },
   {
     "season_id": "season-2027",
