@@ -3,7 +3,7 @@
   "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-20T18:13:10+00:00",
+  "fetched_at_utc": "2026-12-23T19:52:01+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -523,11 +523,57 @@
       "roster_id": 2,
       "owner_id": "owner-ryan",
       "team": "Homegrown",
-      "total": 48,
+      "total": 50,
       "trades": 11,
       "free_agents": 25,
-      "waivers": 12,
+      "waivers": 14,
       "history": [
+        {
+          "transaction_id": "1440784233781010432",
+          "type": "waiver",
+          "timestamp_ms": 1798013563194,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "7567",
+              "label": "Kenny Gainwell",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "12530",
+              "label": "Travis Hunter",
+              "position": "DB"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1440761684988813312",
+          "type": "waiver",
+          "timestamp_ms": 1798013563194,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11435",
+              "label": "Emanuel Wilson",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "8111",
+              "label": "Cade Otton",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1438942158118739968",
           "type": "free_agent",
@@ -1765,11 +1811,34 @@
       "roster_id": 3,
       "owner_id": "owner-tj",
       "team": "Motor City Dan Campbell",
-      "total": 22,
+      "total": 23,
       "trades": 3,
       "free_agents": 16,
-      "waivers": 3,
+      "waivers": 4,
       "history": [
+        {
+          "transaction_id": "1441252334096113664",
+          "type": "waiver",
+          "timestamp_ms": 1798013563194,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12511",
+              "label": "Will Howard",
+              "position": "QB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "829",
+              "label": "Andy Dalton",
+              "position": "QB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1438908340431228928",
           "type": "free_agent",
@@ -3628,11 +3697,80 @@
       "roster_id": 7,
       "owner_id": "owner-wilson",
       "team": "Willie\u2019s Chubb",
-      "total": 21,
+      "total": 24,
       "trades": 2,
-      "free_agents": 12,
-      "waivers": 7,
+      "free_agents": 14,
+      "waivers": 8,
       "history": [
+        {
+          "transaction_id": "1441528670152835072",
+          "type": "free_agent",
+          "timestamp_ms": 1798049726573,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "10222",
+              "label": "Jayden Reed",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "5927",
+              "label": "Terry McLaurin",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1441528583179739136",
+          "type": "free_agent",
+          "timestamp_ms": 1798049705837,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12484",
+              "label": "Jayden Higgins",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "6803",
+              "label": "Brandon Aiyuk",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1440723031226871808",
+          "type": "waiver",
+          "timestamp_ms": 1798013563194,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "6803",
+              "label": "Brandon Aiyuk",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "7600",
+              "label": "Pat Freiermuth",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1438247395736432640",
           "type": "free_agent",
@@ -5185,11 +5323,34 @@
       "roster_id": 12,
       "owner_id": "owner-andres",
       "team": "2 Much Salsa ",
-      "total": 56,
+      "total": 57,
       "trades": 8,
       "free_agents": 32,
-      "waivers": 16,
+      "waivers": 17,
       "history": [
+        {
+          "transaction_id": "1440983984350695424",
+          "type": "waiver",
+          "timestamp_ms": 1798013563194,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12502",
+              "label": "Gunnar Helm",
+              "position": "TE"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "5995",
+              "label": "Justice Hill",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1439047146253877248",
           "type": "free_agent",
@@ -6446,5 +6607,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-22T20:17:29+00:00"
+  "checked_at_utc": "2026-12-23T19:52:01+00:00"
 }
