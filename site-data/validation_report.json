@@ -33,12 +33,12 @@
     {
       "name": "two_owner_rows_per_game",
       "status": "PASS",
-      "detail": "games=1199, invalid=0"
+      "detail": "games=1203, invalid=0"
     },
     {
       "name": "postseason_winners_have_higher_score",
       "status": "PASS",
-      "detail": "games=84"
+      "detail": "games=88"
     },
     {
       "name": "all_release_checks",
@@ -48,9 +48,9 @@
   ],
   "counts": {
     "regular_season_matchups": 1115,
-    "postseason_games": 84,
-    "all_games": 1199,
-    "game_rows": 2398,
+    "postseason_games": 88,
+    "all_games": 1203,
+    "game_rows": 2406,
     "owners": 17,
     "active_season_summaries": 166
   }

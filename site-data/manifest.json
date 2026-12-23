@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-22T19:48:17+00:00",
+  "generated_at_utc": "2026-12-23T19:36:39+00:00",
   "source_sha256": "3da91a0c74f9c6c99f808d857634398b25599c73a26b022ad1cd58a1b7ce5e73",
   "publication_cutoff": {
     "current_season_through_week": 14
@@ -15,20 +15,20 @@
       "bytes": 4752
     },
     "games.json": {
-      "sha256": "dc9475e7ce3a28ac727736a1e0879eb20d0a39932956b403c31452c371f0f7b1",
-      "bytes": 1170301
+      "sha256": "2b67fdf812c8b9ea98398400e9ea473dea5e53ca976833880a60c39f2a0ef2b8",
+      "bytes": 1174421
     },
     "head_to_head.json": {
-      "sha256": "0d9d3f041cfdc578788f05e4dc25985edc41b011eff254b5f58290a9033dd094",
-      "bytes": 33424
+      "sha256": "40d1246fda0c980edc0b7cc246bd84addf1abbc0bdf5ed3f0c59a42b593a2cc7",
+      "bytes": 33428
     },
     "league.json": {
-      "sha256": "2fbf1fe575342cb073f005a481e846a4c04e66c669848e19913db76974a6ebe0",
+      "sha256": "7121fcc2d94cd98d967a0b9abee616dc2d4858bf2de6579ea57cb95329453dad",
       "bytes": 200
     },
     "owner_careers.json": {
-      "sha256": "85e46f119c05918fb9fc92dde2d0d7111e77a51e1302749bd22d1a40327cfcf5",
-      "bytes": 5259
+      "sha256": "7951f1ae60715569556abe425511ad683482cd752fc0bd2a186c334cb59499e6",
+      "bytes": 5266
     },
     "owners.json": {
       "sha256": "1776b1cf26a900ebdce610fe65714b85ad3f382ebe55706ba5eb4dbc938000d6",
@@ -43,11 +43,11 @@
       "bytes": 63339
     },
     "seasons.json": {
-      "sha256": "18de6db746adc67aa4efcece2d60dbb58defd86ac4824c38596f24e13eecc8a2",
-      "bytes": 11306
+      "sha256": "5dc61f4c63b9442086b7301c60aaf4d5994f50d6a5a4d3f9aa9c283674a77458",
+      "bytes": 10903
     },
     "validation_report.json": {
-      "sha256": "ecd6118276d5d21794b669cc72765dad27c381e1e0d523eab8c7c9398a1da6c7",
+      "sha256": "af8a2e2d94491dddacb0ef4afb30ed95f9d6b53b7468cb3ef279d4d1d6a94d87",
       "bytes": 1389
     }
   }

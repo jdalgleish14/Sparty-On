@@ -43815,6 +43815,166 @@ window.SPARTY_ON_DATA = {
     "opponent_seed": 1,
     "margin": -4.46,
     "result": "L"
+  },
+  {
+    "game_id": "2026-postseason-bracket-1",
+    "season_id": "season-2026",
+    "year": 2026,
+    "stage": "Postseason",
+    "week": null,
+    "round": "Quarterfinal",
+    "team": "The Vandercruyssen Empire",
+    "owner_id": "owner-brian",
+    "owner_name": "Brian",
+    "opponent_team": "Room 40",
+    "opponent_owner_id": "owner-dan",
+    "opponent_owner_name": "Dan",
+    "points_for": 160.28,
+    "points_against": 96.92,
+    "margin": 63.36,
+    "result": "W",
+    "seed": 1,
+    "opponent_seed": 8
+  },
+  {
+    "game_id": "2026-postseason-bracket-1",
+    "season_id": "season-2026",
+    "year": 2026,
+    "stage": "Postseason",
+    "week": null,
+    "round": "Quarterfinal",
+    "team": "Room 40",
+    "owner_id": "owner-dan",
+    "owner_name": "Dan",
+    "opponent_team": "The Vandercruyssen Empire",
+    "opponent_owner_id": "owner-brian",
+    "opponent_owner_name": "Brian",
+    "points_for": 96.92,
+    "points_against": 160.28,
+    "margin": -63.36,
+    "result": "L",
+    "seed": 8,
+    "opponent_seed": 1
+  },
+  {
+    "game_id": "2026-postseason-bracket-2",
+    "season_id": "season-2026",
+    "year": 2026,
+    "stage": "Postseason",
+    "week": null,
+    "round": "Quarterfinal",
+    "team": "Porritt Drink It Chase It",
+    "owner_id": "owner-tyler",
+    "owner_name": "Tyler",
+    "opponent_team": "Touchy Time",
+    "opponent_owner_id": "owner-jack",
+    "opponent_owner_name": "Jack",
+    "points_for": 87.0,
+    "points_against": 74.98,
+    "margin": 12.02,
+    "result": "W",
+    "seed": 4,
+    "opponent_seed": 5
+  },
+  {
+    "game_id": "2026-postseason-bracket-2",
+    "season_id": "season-2026",
+    "year": 2026,
+    "stage": "Postseason",
+    "week": null,
+    "round": "Quarterfinal",
+    "team": "Touchy Time",
+    "owner_id": "owner-jack",
+    "owner_name": "Jack",
+    "opponent_team": "Porritt Drink It Chase It",
+    "opponent_owner_id": "owner-tyler",
+    "opponent_owner_name": "Tyler",
+    "points_for": 74.98,
+    "points_against": 87.0,
+    "margin": -12.02,
+    "result": "L",
+    "seed": 5,
+    "opponent_seed": 4
+  },
+  {
+    "game_id": "2026-postseason-bracket-3",
+    "season_id": "season-2026",
+    "year": 2026,
+    "stage": "Postseason",
+    "week": null,
+    "round": "Quarterfinal",
+    "team": "3x & B2B",
+    "owner_id": "owner-spencer",
+    "owner_name": "Spencer",
+    "opponent_team": "Willie's Chubb",
+    "opponent_owner_id": "owner-wilson",
+    "opponent_owner_name": "Wilson",
+    "points_for": 125.1,
+    "points_against": 99.88,
+    "margin": 25.22,
+    "result": "W",
+    "seed": 3,
+    "opponent_seed": 6
+  },
+  {
+    "game_id": "2026-postseason-bracket-3",
+    "season_id": "season-2026",
+    "year": 2026,
+    "stage": "Postseason",
+    "week": null,
+    "round": "Quarterfinal",
+    "team": "Willie's Chubb",
+    "owner_id": "owner-wilson",
+    "owner_name": "Wilson",
+    "opponent_team": "3x & B2B",
+    "opponent_owner_id": "owner-spencer",
+    "opponent_owner_name": "Spencer",
+    "points_for": 99.88,
+    "points_against": 125.1,
+    "margin": -25.22,
+    "result": "L",
+    "seed": 6,
+    "opponent_seed": 3
+  },
+  {
+    "game_id": "2026-postseason-bracket-4",
+    "season_id": "season-2026",
+    "year": 2026,
+    "stage": "Postseason",
+    "week": null,
+    "round": "Quarterfinal",
+    "team": "Motor City Dan Campbell",
+    "owner_id": "owner-tj",
+    "owner_name": "TJ",
+    "opponent_team": "The Prodigal Sons",
+    "opponent_owner_id": "owner-alex",
+    "opponent_owner_name": "Alex",
+    "points_for": 83.66,
+    "points_against": 101.96,
+    "margin": -18.3,
+    "result": "L",
+    "seed": 2,
+    "opponent_seed": 7
+  },
+  {
+    "game_id": "2026-postseason-bracket-4",
+    "season_id": "season-2026",
+    "year": 2026,
+    "stage": "Postseason",
+    "week": null,
+    "round": "Quarterfinal",
+    "team": "The Prodigal Sons",
+    "owner_id": "owner-alex",
+    "owner_name": "Alex",
+    "opponent_team": "Motor City Dan Campbell",
+    "opponent_owner_id": "owner-tj",
+    "opponent_owner_name": "TJ",
+    "points_for": 101.96,
+    "points_against": 83.66,
+    "margin": 18.3,
+    "result": "W",
+    "seed": 7,
+    "opponent_seed": 2
   }
 ],
 "head_to_head":[
@@ -43979,12 +44139,12 @@ window.SPARTY_ON_DATA = {
     "owner_a_name": "Alex",
     "owner_b_id": "owner-tj",
     "owner_b_name": "TJ",
-    "games": 1,
-    "owner_a_wins": 0,
+    "games": 2,
+    "owner_a_wins": 1,
     "owner_b_wins": 1,
     "ties": 0,
-    "owner_a_pf": 94.24,
-    "owner_b_pf": 129.6
+    "owner_a_pf": 196.2,
+    "owner_b_pf": 213.26
   },
   {
     "owner_a_id": "owner-alex",
@@ -44327,12 +44487,12 @@ window.SPARTY_ON_DATA = {
     "owner_a_name": "Brian",
     "owner_b_id": "owner-dan",
     "owner_b_name": "Dan",
-    "games": 14,
-    "owner_a_wins": 10,
+    "games": 15,
+    "owner_a_wins": 11,
     "owner_b_wins": 4,
     "ties": 0,
-    "owner_a_pf": 1525.2,
-    "owner_b_pf": 1312.34
+    "owner_a_pf": 1685.48,
+    "owner_b_pf": 1409.26
   },
   {
     "owner_a_id": "owner-brian",
@@ -44735,12 +44895,12 @@ window.SPARTY_ON_DATA = {
     "owner_a_name": "Jack",
     "owner_b_id": "owner-tyler",
     "owner_b_name": "Tyler",
-    "games": 15,
+    "games": 16,
     "owner_a_wins": 4,
-    "owner_b_wins": 11,
+    "owner_b_wins": 12,
     "ties": 0,
-    "owner_a_pf": 1405.96,
-    "owner_b_pf": 1523.44
+    "owner_a_pf": 1480.94,
+    "owner_b_pf": 1610.44
   },
   {
     "owner_a_id": "owner-jack",
@@ -45311,12 +45471,12 @@ window.SPARTY_ON_DATA = {
     "owner_a_name": "Spencer",
     "owner_b_id": "owner-wilson",
     "owner_b_name": "Wilson",
-    "games": 9,
-    "owner_a_wins": 3,
+    "games": 10,
+    "owner_a_wins": 4,
     "owner_b_wins": 6,
     "ties": 0,
-    "owner_a_pf": 964.42,
-    "owner_b_pf": 1123.64
+    "owner_a_pf": 1089.52,
+    "owner_b_pf": 1223.52
   },
   {
     "owner_a_id": "owner-tj",
@@ -45358,7 +45518,7 @@ window.SPARTY_ON_DATA = {
 "league":{
   "league_id": "league-primary",
   "league_name": "Sparty On",
-  "generated_at_utc": "2026-12-22T19:48:17+00:00",
+  "generated_at_utc": "2026-12-23T19:36:39+00:00",
   "current_season_through_week": 14,
   "sleeper_league_id": "1386532723459362816"
 },
@@ -45367,29 +45527,29 @@ window.SPARTY_ON_DATA = {
     "owner_id": "owner-tyler",
     "owner_name": "Tyler",
     "seasons": 13,
-    "games_played": 191,
-    "wins": 109,
+    "games_played": 192,
+    "wins": 110,
     "losses": 82,
     "ties": 0,
-    "win_percentage": 0.5707,
-    "points_for": 20435.73,
-    "points_against": 19599.3,
-    "average_points_for": 106.99,
-    "average_margin": 4.38
+    "win_percentage": 0.5729,
+    "points_for": 20522.73,
+    "points_against": 19674.28,
+    "average_points_for": 106.89,
+    "average_margin": 4.42
   },
   {
     "owner_id": "owner-spencer",
     "owner_name": "Spencer",
     "seasons": 13,
-    "games_played": 192,
-    "wins": 102,
+    "games_played": 193,
+    "wins": 103,
     "losses": 90,
     "ties": 0,
-    "win_percentage": 0.5312,
-    "points_for": 20173.64,
-    "points_against": 20285.76,
-    "average_points_for": 105.07,
-    "average_margin": -0.58
+    "win_percentage": 0.5337,
+    "points_for": 20298.74,
+    "points_against": 20385.64,
+    "average_points_for": 105.17,
+    "average_margin": -0.45
   },
   {
     "owner_id": "owner-ryan",
@@ -45423,15 +45583,15 @@ window.SPARTY_ON_DATA = {
     "owner_id": "owner-brian",
     "owner_name": "Brian",
     "seasons": 13,
-    "games_played": 185,
-    "wins": 95,
+    "games_played": 186,
+    "wins": 96,
     "losses": 90,
     "ties": 0,
-    "win_percentage": 0.5135,
-    "points_for": 19001.18,
-    "points_against": 19194.6,
-    "average_points_for": 102.71,
-    "average_margin": -1.05
+    "win_percentage": 0.5161,
+    "points_for": 19161.46,
+    "points_against": 19291.52,
+    "average_points_for": 103.02,
+    "average_margin": -0.7
   },
   {
     "owner_id": "owner-nick",
@@ -45465,15 +45625,15 @@ window.SPARTY_ON_DATA = {
     "owner_id": "owner-dan",
     "owner_name": "Dan",
     "seasons": 13,
-    "games_played": 187,
+    "games_played": 188,
     "wins": 83,
-    "losses": 104,
+    "losses": 105,
     "ties": 0,
-    "win_percentage": 0.4439,
-    "points_for": 19302.3,
-    "points_against": 20236.0,
-    "average_points_for": 103.22,
-    "average_margin": -4.99
+    "win_percentage": 0.4415,
+    "points_for": 19399.22,
+    "points_against": 20396.28,
+    "average_points_for": 103.19,
+    "average_margin": -5.3
   },
   {
     "owner_id": "owner-kyle",
@@ -45493,15 +45653,15 @@ window.SPARTY_ON_DATA = {
     "owner_id": "owner-jack",
     "owner_name": "Jack",
     "seasons": 13,
-    "games_played": 184,
+    "games_played": 185,
     "wins": 77,
-    "losses": 107,
+    "losses": 108,
     "ties": 0,
-    "win_percentage": 0.4185,
-    "points_for": 18331.0,
-    "points_against": 19117.46,
-    "average_points_for": 99.63,
-    "average_margin": -4.27
+    "win_percentage": 0.4162,
+    "points_for": 18405.98,
+    "points_against": 19204.46,
+    "average_points_for": 99.49,
+    "average_margin": -4.32
   },
   {
     "owner_id": "owner-jon",
@@ -45521,43 +45681,43 @@ window.SPARTY_ON_DATA = {
     "owner_id": "owner-wilson",
     "owner_name": "Wilson",
     "seasons": 7,
-    "games_played": 107,
+    "games_played": 108,
     "wins": 55,
-    "losses": 52,
+    "losses": 53,
     "ties": 0,
-    "win_percentage": 0.514,
-    "points_for": 12100.24,
-    "points_against": 11681.9,
-    "average_points_for": 113.09,
-    "average_margin": 3.91
+    "win_percentage": 0.5093,
+    "points_for": 12200.12,
+    "points_against": 11807.0,
+    "average_points_for": 112.96,
+    "average_margin": 3.64
   },
   {
     "owner_id": "owner-tj",
     "owner_name": "TJ",
     "seasons": 6,
-    "games_played": 93,
+    "games_played": 94,
     "wins": 53,
-    "losses": 39,
+    "losses": 40,
     "ties": 1,
-    "win_percentage": 0.5699,
-    "points_for": 10317.06,
-    "points_against": 9910.28,
-    "average_points_for": 110.94,
-    "average_margin": 4.37
+    "win_percentage": 0.5638,
+    "points_for": 10400.72,
+    "points_against": 10012.24,
+    "average_points_for": 110.65,
+    "average_margin": 4.13
   },
   {
     "owner_id": "owner-alex",
     "owner_name": "Alex",
     "seasons": 8,
-    "games_played": 109,
-    "wins": 44,
+    "games_played": 110,
+    "wins": 45,
     "losses": 65,
     "ties": 0,
-    "win_percentage": 0.4037,
-    "points_for": 11241.1,
-    "points_against": 11406.3,
-    "average_points_for": 103.13,
-    "average_margin": -1.52
+    "win_percentage": 0.4091,
+    "points_for": 11343.06,
+    "points_against": 11489.96,
+    "average_points_for": 103.12,
+    "average_margin": -1.34
   },
   {
     "owner_id": "owner-maggie",
@@ -50481,7 +50641,7 @@ window.SPARTY_ON_DATA = {
     ],
     "sleeper_league_id": "1386532723459362816",
     "phase": "Postseason",
-    "postseason_through_round": 0,
+    "postseason_through_round": 1,
     "playoff_bracket": [
       {
         "match_id": 1,
@@ -50491,10 +50651,10 @@ window.SPARTY_ON_DATA = {
         "team2_owner_id": "owner-dan",
         "from1": null,
         "from2": null,
-        "team1_score": null,
-        "team2_score": null,
-        "winner_owner_id": null,
-        "loser_owner_id": null
+        "team1_score": 160.28,
+        "team2_score": 96.92,
+        "winner_owner_id": "owner-brian",
+        "loser_owner_id": "owner-dan"
       },
       {
         "match_id": 2,
@@ -50504,10 +50664,10 @@ window.SPARTY_ON_DATA = {
         "team2_owner_id": "owner-jack",
         "from1": null,
         "from2": null,
-        "team1_score": null,
-        "team2_score": null,
-        "winner_owner_id": null,
-        "loser_owner_id": null
+        "team1_score": 87.0,
+        "team2_score": 74.98,
+        "winner_owner_id": "owner-tyler",
+        "loser_owner_id": "owner-jack"
       },
       {
         "match_id": 3,
@@ -50517,10 +50677,10 @@ window.SPARTY_ON_DATA = {
         "team2_owner_id": "owner-wilson",
         "from1": null,
         "from2": null,
-        "team1_score": null,
-        "team2_score": null,
-        "winner_owner_id": null,
-        "loser_owner_id": null
+        "team1_score": 125.1,
+        "team2_score": 99.88,
+        "winner_owner_id": "owner-spencer",
+        "loser_owner_id": "owner-wilson"
       },
       {
         "match_id": 4,
@@ -50530,17 +50690,17 @@ window.SPARTY_ON_DATA = {
         "team2_owner_id": "owner-alex",
         "from1": null,
         "from2": null,
-        "team1_score": null,
-        "team2_score": null,
-        "winner_owner_id": null,
-        "loser_owner_id": null
+        "team1_score": 83.66,
+        "team2_score": 101.96,
+        "winner_owner_id": "owner-alex",
+        "loser_owner_id": "owner-tj"
       },
       {
         "match_id": 5,
         "round": "Semifinal",
         "week": 16,
-        "team1_owner_id": null,
-        "team2_owner_id": null,
+        "team1_owner_id": "owner-brian",
+        "team2_owner_id": "owner-tyler",
         "from1": 1,
         "from2": 2,
         "team1_score": null,
@@ -50552,8 +50712,8 @@ window.SPARTY_ON_DATA = {
         "match_id": 6,
         "round": "Semifinal",
         "week": 16,
-        "team1_owner_id": null,
-        "team2_owner_id": null,
+        "team1_owner_id": "owner-spencer",
+        "team2_owner_id": "owner-alex",
         "from1": 3,
         "from2": 4,
         "team1_score": null,
@@ -50574,32 +50734,7 @@ window.SPARTY_ON_DATA = {
         "winner_owner_id": null,
         "loser_owner_id": null
       }
-    ],
-    "pending_playoff_round": {
-      "week": 15,
-      "games": [
-        {
-          "match_id": 1,
-          "team1_score": 160.28,
-          "team2_score": 96.92
-        },
-        {
-          "match_id": 2,
-          "team1_score": 87.0,
-          "team2_score": 74.98
-        },
-        {
-          "match_id": 3,
-          "team1_score": 125.1,
-          "team2_score": 99.88
-        },
-        {
-          "match_id": 4,
-          "team1_score": 83.66,
-          "team2_score": 101.96
-        }
-      ]
-    }
+    ]
   },
   {
     "season_id": "season-2027",
@@ -50727,12 +50862,12 @@ window.SPARTY_ON_DATA = {
     {
       "name": "two_owner_rows_per_game",
       "status": "PASS",
-      "detail": "games=1199, invalid=0"
+      "detail": "games=1203, invalid=0"
     },
     {
       "name": "postseason_winners_have_higher_score",
       "status": "PASS",
-      "detail": "games=84"
+      "detail": "games=88"
     },
     {
       "name": "all_release_checks",
@@ -50742,9 +50877,9 @@ window.SPARTY_ON_DATA = {
   ],
   "counts": {
     "regular_season_matchups": 1115,
-    "postseason_games": 84,
-    "all_games": 1199,
-    "game_rows": 2398,
+    "postseason_games": 88,
+    "all_games": 1203,
+    "game_rows": 2406,
     "owners": 17,
     "active_season_summaries": 166
   }
