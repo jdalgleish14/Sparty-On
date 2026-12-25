@@ -3,7 +3,7 @@
   "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-23T19:52:01+00:00",
+  "fetched_at_utc": "2026-12-25T19:40:11+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -1811,11 +1811,57 @@
       "roster_id": 3,
       "owner_id": "owner-tj",
       "team": "Motor City Dan Campbell",
-      "total": 23,
+      "total": 25,
       "trades": 3,
-      "free_agents": 16,
+      "free_agents": 18,
       "waivers": 4,
       "history": [
+        {
+          "transaction_id": "1441994783269593088",
+          "type": "free_agent",
+          "timestamp_ms": 1798160856601,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "13424",
+              "label": "Seth McGowan",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "9754",
+              "label": "Quentin Johnston",
+              "position": "WR"
+            }
+          ],
+          "waiver_bid": null
+        },
+        {
+          "transaction_id": "1441994523801567232",
+          "type": "free_agent",
+          "timestamp_ms": 1798160794738,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "4147",
+              "label": "Samaje Perine",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "11648",
+              "label": "Kedon Slovis",
+              "position": "QB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1441252334096113664",
           "type": "waiver",
@@ -4814,11 +4860,27 @@
       "roster_id": 10,
       "owner_id": "owner-alex",
       "team": "The Prodigal Sons",
-      "total": 9,
+      "total": 10,
       "trades": 5,
-      "free_agents": 1,
+      "free_agents": 2,
       "waivers": 3,
       "history": [
+        {
+          "transaction_id": "1441951602465316864",
+          "type": "free_agent",
+          "timestamp_ms": 1798150561495,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "9225",
+              "label": "Tank Bigsby",
+              "position": "RB"
+            }
+          ],
+          "sent": [],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1421281569074589696",
           "type": "free_agent",
@@ -6607,5 +6669,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-24T19:52:25+00:00"
+  "checked_at_utc": "2026-12-25T19:40:11+00:00"
 }
