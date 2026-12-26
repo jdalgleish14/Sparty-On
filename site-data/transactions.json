@@ -3,7 +3,7 @@
   "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-25T19:40:11+00:00",
+  "fetched_at_utc": "2026-12-26T18:42:49+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -2741,11 +2741,27 @@
       "roster_id": 5,
       "owner_id": "owner-spencer",
       "team": "3x & B2B",
-      "total": 5,
+      "total": 6,
       "trades": 1,
-      "free_agents": 2,
+      "free_agents": 3,
       "waivers": 2,
       "history": [
+        {
+          "transaction_id": "1442300413075292160",
+          "type": "free_agent",
+          "timestamp_ms": 1798233724425,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "12499",
+              "label": "Elic Ayomanor",
+              "position": "WR"
+            }
+          ],
+          "sent": [],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1419052854836051968",
           "type": "waiver",
@@ -6669,5 +6685,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-25T19:40:11+00:00"
+  "checked_at_utc": "2026-12-26T18:42:49+00:00"
 }
