@@ -45518,7 +45518,7 @@ window.SPARTY_ON_DATA = {
 "league":{
   "league_id": "league-primary",
   "league_name": "Sparty On",
-  "generated_at_utc": "2026-12-23T19:36:39+00:00",
+  "generated_at_utc": "2026-12-29T18:41:14+00:00",
   "current_season_through_week": 14,
   "sleeper_league_id": "1386532723459362816"
 },
@@ -50734,7 +50734,22 @@ window.SPARTY_ON_DATA = {
         "winner_owner_id": null,
         "loser_owner_id": null
       }
-    ]
+    ],
+    "pending_playoff_round": {
+      "week": 16,
+      "games": [
+        {
+          "match_id": 5,
+          "team1_score": 117.24,
+          "team2_score": 101.72
+        },
+        {
+          "match_id": 6,
+          "team1_score": 78.28,
+          "team2_score": 92.06
+        }
+      ]
+    }
   },
   {
     "season_id": "season-2027",
