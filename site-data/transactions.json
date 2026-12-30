@@ -3,7 +3,7 @@
   "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-26T18:42:49+00:00",
+  "fetched_at_utc": "2026-12-30T23:49:08+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -4330,11 +4330,34 @@
       "roster_id": 8,
       "owner_id": "owner-tyler",
       "team": "Porritt Drink It Chase It",
-      "total": 15,
+      "total": 16,
       "trades": 2,
       "free_agents": 6,
-      "waivers": 7,
+      "waivers": 8,
       "history": [
+        {
+          "transaction_id": "1443612875212992512",
+          "type": "waiver",
+          "timestamp_ms": 1798618350489,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "11579",
+              "label": "Audric Estime",
+              "position": "RB"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "5001",
+              "label": "Dalton Schultz",
+              "position": "TE"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1437885242969948160",
           "type": "free_agent",
@@ -6685,5 +6708,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-29T21:07:32+00:00"
+  "checked_at_utc": "2026-12-30T23:49:08+00:00"
 }
