@@ -3,29 +3,29 @@
     "owner_id": "owner-tyler",
     "owner_name": "Tyler",
     "seasons": 13,
-    "games_played": 192,
+    "games_played": 193,
     "wins": 110,
-    "losses": 82,
+    "losses": 83,
     "ties": 0,
-    "win_percentage": 0.5729,
-    "points_for": 20522.73,
-    "points_against": 19674.28,
-    "average_points_for": 106.89,
-    "average_margin": 4.42
+    "win_percentage": 0.5699,
+    "points_for": 20624.45,
+    "points_against": 19791.52,
+    "average_points_for": 106.86,
+    "average_margin": 4.32
   },
   {
     "owner_id": "owner-spencer",
     "owner_name": "Spencer",
     "seasons": 13,
-    "games_played": 193,
+    "games_played": 194,
     "wins": 103,
-    "losses": 90,
+    "losses": 91,
     "ties": 0,
-    "win_percentage": 0.5337,
-    "points_for": 20298.74,
-    "points_against": 20385.64,
-    "average_points_for": 105.17,
-    "average_margin": -0.45
+    "win_percentage": 0.5309,
+    "points_for": 20377.02,
+    "points_against": 20477.7,
+    "average_points_for": 105.04,
+    "average_margin": -0.52
   },
   {
     "owner_id": "owner-ryan",
@@ -42,6 +42,20 @@
     "average_margin": -1.22
   },
   {
+    "owner_id": "owner-brian",
+    "owner_name": "Brian",
+    "seasons": 13,
+    "games_played": 187,
+    "wins": 97,
+    "losses": 90,
+    "ties": 0,
+    "win_percentage": 0.5187,
+    "points_for": 19278.7,
+    "points_against": 19393.24,
+    "average_points_for": 103.09,
+    "average_margin": -0.61
+  },
+  {
     "owner_id": "owner-andres",
     "owner_name": "Andres",
     "seasons": 13,
@@ -54,20 +68,6 @@
     "points_against": 19960.95,
     "average_points_for": 103.73,
     "average_margin": -0.77
-  },
-  {
-    "owner_id": "owner-brian",
-    "owner_name": "Brian",
-    "seasons": 13,
-    "games_played": 186,
-    "wins": 96,
-    "losses": 90,
-    "ties": 0,
-    "win_percentage": 0.5161,
-    "points_for": 19161.46,
-    "points_against": 19291.52,
-    "average_points_for": 103.02,
-    "average_margin": -0.7
   },
   {
     "owner_id": "owner-nick",
@@ -185,15 +185,15 @@
     "owner_id": "owner-alex",
     "owner_name": "Alex",
     "seasons": 8,
-    "games_played": 110,
-    "wins": 45,
+    "games_played": 111,
+    "wins": 46,
     "losses": 65,
     "ties": 0,
-    "win_percentage": 0.4091,
-    "points_for": 11343.06,
-    "points_against": 11489.96,
-    "average_points_for": 103.12,
-    "average_margin": -1.34
+    "win_percentage": 0.4144,
+    "points_for": 11435.12,
+    "points_against": 11568.24,
+    "average_points_for": 103.02,
+    "average_margin": -1.2
   },
   {
     "owner_id": "owner-maggie",

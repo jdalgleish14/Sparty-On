@@ -148,12 +148,12 @@
     "owner_a_name": "Alex",
     "owner_b_id": "owner-spencer",
     "owner_b_name": "Spencer",
-    "games": 12,
-    "owner_a_wins": 6,
+    "games": 13,
+    "owner_a_wins": 7,
     "owner_b_wins": 6,
     "ties": 0,
-    "owner_a_pf": 1294.64,
-    "owner_b_pf": 1241.38
+    "owner_a_pf": 1386.7,
+    "owner_b_pf": 1319.66
   },
   {
     "owner_a_id": "owner-alex",
@@ -640,12 +640,12 @@
     "owner_a_name": "Brian",
     "owner_b_id": "owner-tyler",
     "owner_b_name": "Tyler",
-    "games": 21,
-    "owner_a_wins": 8,
+    "games": 22,
+    "owner_a_wins": 9,
     "owner_b_wins": 13,
     "ties": 0,
-    "owner_a_pf": 2106.04,
-    "owner_b_pf": 2364.74
+    "owner_a_pf": 2223.28,
+    "owner_b_pf": 2466.46
   },
   {
     "owner_a_id": "owner-brian",
