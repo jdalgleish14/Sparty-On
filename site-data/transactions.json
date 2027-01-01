@@ -3,7 +3,7 @@
   "max_pf_through_week": 14,
   "league_id": "1386532723459362816",
   "season": 2026,
-  "fetched_at_utc": "2026-12-30T23:49:08+00:00",
+  "fetched_at_utc": "2027-01-01T21:13:26+00:00",
   "weeks_scanned": [
     0,
     1,
@@ -4899,11 +4899,34 @@
       "roster_id": 10,
       "owner_id": "owner-alex",
       "team": "The Prodigal Sons",
-      "total": 10,
+      "total": 11,
       "trades": 5,
-      "free_agents": 2,
+      "free_agents": 3,
       "waivers": 3,
       "history": [
+        {
+          "transaction_id": "1444820811302055936",
+          "type": "free_agent",
+          "timestamp_ms": 1798834634188,
+          "partners": [],
+          "received": [
+            {
+              "kind": "player",
+              "player_id": "9754",
+              "label": "Quentin Johnston",
+              "position": "WR"
+            }
+          ],
+          "sent": [
+            {
+              "kind": "player",
+              "player_id": "9225",
+              "label": "Tank Bigsby",
+              "position": "RB"
+            }
+          ],
+          "waiver_bid": null
+        },
         {
           "transaction_id": "1441951602465316864",
           "type": "free_agent",
@@ -6708,5 +6731,5 @@
       ]
     }
   ],
-  "checked_at_utc": "2026-12-31T20:50:19+00:00"
+  "checked_at_utc": "2027-01-01T21:13:26+00:00"
 }
